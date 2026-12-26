@@ -1,0 +1,35 @@
+{
+  "name": "jichangxuan2027-click",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && node scripts/generate-sitemap.mjs && pagefind --site dist",
+    "build:astro": "astro build",
+    "check": "astro check && tsc --noEmit",
+    "verify:ssot": "node scripts/verify-ssot.mjs",
+    "verify:pricing": "node scripts/verify-pricing.mjs",
+    "qa:verify": "node scripts/qa-verify.mjs",
+    "qa:sitemap": "node scripts/audit-sitemap.mjs",
+    "qa:faq": "node scripts/audit-faq.mjs",
+    "qa:originality": "node scripts/check-originality.mjs",
+    "qa:visual-diff": "node scripts/check-template-diff.mjs",
+    "qa:browser": "node scripts/run-browser-qa.mjs",
+    "qa:all": "npm.cmd run check && npm.cmd run build && npm.cmd run verify:ssot && npm.cmd run verify:pricing && npm.cmd run qa:verify && npm.cmd run qa:sitemap && npm.cmd run qa:faq && npm.cmd run qa:originality && npm.cmd run qa:visual-diff && npm.cmd run qa:browser"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.16.6",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "pagefind": "^1.4.0",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,227 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, PLANS } from '@/data';
+import { computePlanPrice, fmtCny } from '@/data/pricing';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const brandMap = new Map(BRANDS.map((b) => [b.slug, b]));
+const enrichedPlans = PLANS.map((p) => {
+  const brand = brandMap.get(p.brandSlug)!;
+  const price = computePlanPrice(brand, p);
+  return {
+    plan: p,
+    brand,
+    price,
+    compareCost: price.annualMonthlyEqCny ?? price.displayPriceCny,
+  };
+}).sort((a, b) => a.brand.rank - b.brand.rank || a.compareCost - b.compareCost);
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '套餐账单', url: '/plans/' },
+]);
+---
+<BaseLayout
+  title="全部 78 档机场套餐账单 — 按月付、年付折算与买断流量筛选"
+  description="汇总 20 家服务商 78 档归档参考套餐，支持按计费周期、预算上限、最低流量与服务商名称即时筛选，年付均优先展示折合月均价。"
+  canonicalPath="/plans/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>套餐账单</li>
+  </ul>
+
+  <div class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+    <div>
+      <p class="xuan27__eyebrow">78 档归档参考资费</p>
+      <h1 class="xuan27__h1">全站套餐账单与跨周期成本对照</h1>
+      <p class="xuan27__lead">
+        所有年付套餐主价格均展示折算后的月均成本，并标明实际一次支付的年费总额；标为“全年共用”的弹性总量包绝不按 12 个月拆算流量。仅环球梯采用八折参考价并附划线原价，其余 19 家均为归档原价。
+      </p>
+    </div>
+  </div>
+
+  <section class="xuan27__chapter" aria-label="筛选与套餐表格">
+    <div class="xuan27__filters" id="planFilters">
+      <div class="xuan27__field">
+        <label for="pfCycle">计费周期</label>
+        <select class="xuan27__select" id="pfCycle">
+          <option value="all">全部周期</option>
+          <option value="monthly">按月续费</option>
+          <option value="annual">按年续费 / 弹性年付</option>
+          <option value="onetime">一次性买断</option>
+        </select>
+      </div>
+      <div class="xuan27__field">
+        <label for="pfMax">预算上限（元）</label>
+        <select class="xuan27__select" id="pfMax">
+          <option value="9999">不限</option>
+          <option value="15">≤ 15 元</option>
+          <option value="25">≤ 25 元</option>
+          <option value="50">≤ 50 元</option>
+          <option value="120">≤ 120 元</option>
+          <option value="300">≤ 300 元</option>
+        </select>
+      </div>
+      <div class="xuan27__field">
+        <label for="pfMinGb">最低流量（GB）</label>
+        <select class="xuan27__select" id="pfMinGb">
+          <option value="0">不限</option>
+          <option value="60">≥ 60 GB</option>
+          <option value="100">≥ 100 GB</option>
+          <option value="200">≥ 200 GB</option>
+          <option value="400">≥ 400 GB</option>
+        </select>
+      </div>
+      <div class="xuan27__field">
+        <label for="pfBrand">限定服务商</label>
+        <select class="xuan27__select" id="pfBrand">
+          <option value="all">全部 20 家</option>
+          {BRANDS.map((b) => (
+            <option value={b.slug}>#{b.rank} {b.name}</option>
+          ))}
+        </select>
+      </div>
+      <div style="flex:0 0 auto;">
+        <button type="button" class="xuan27__btn xuan27__btn--ghost" id="pfReset">重置筛选</button>
+      </div>
+    </div>
+
+    <p class="xuan27__note" style="margin:0 0 12px;" id="pfCount">当前显示 {enrichedPlans.length} / {enrichedPlans.length} 档参考套餐</p>
+
+    <div class="xuan27__tablewrap">
+      <table class="xuan27__table" id="planTable">
+        <thead>
+          <tr>
+            <th>服务商（排位）</th>
+            <th>套餐名称</th>
+            <th>周期</th>
+            <th>主参考价</th>
+            <th>流量规则</th>
+            <th>折合单 GB</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {enrichedPlans.map(({ plan, brand, price, compareCost }) => {
+            const filterCycle = plan.billingCycle === 'custom' ? 'annual' : plan.billingCycle;
+            return (
+              <tr
+                data-cycle={filterCycle}
+                data-cost={compareCost}
+                data-gb={plan.trafficGb}
+                data-brand={brand.slug}
+              >
+                <td>
+                  <a href={`/brands/${brand.slug}/`}><strong>{brand.name}</strong></a>
+                  <span class="xuan27__tag xuan27__mono" style="margin-left:4px;">#{brand.rank}</span>
+                </td>
+                <td>
+                  {plan.name}
+                  {price.isExclusive80Pct && (
+                    <span class="xuan27__tag xuan27__tag--berry" style="margin-left:6px;">8折参考</span>
+                  )}
+                </td>
+                <td>{price.cycleLabel}</td>
+                <td>
+                  <span class="xuan27__pricemain">{price.priceHeadline}</span>
+                  {price.isExclusive80Pct && (
+                    <span class="xuan27__strike xuan27__mono">
+                      原{price.annualMonthlyEqCny !== null && price.originalAnnualMonthlyEqCny !== null
+                        ? `约 ${fmtCny(price.originalAnnualMonthlyEqCny)}/月`
+                        : fmtCny(price.originalPriceCny)}
+                    </span>
+                  )}
+                  <span class="xuan27__pricesub">{price.priceSubnote}</span>
+                </td>
+                <td>{price.quotaLabel}</td>
+                <td class="xuan27__mono">{fmtCny(price.displayUnitGbCny)}/GB</td>
+                <td>
+                  <a href={`/brands/${brand.slug}/`}>档案</a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="xuan27__note">
+      上述资费按 2026-12 资料库记录整理，实际续费价与活动资格请核对目标官网结账画面。
+    </p>
+  </section>
+
+  <section class="xuan27__chapter" aria-label="读懂套餐账单的选购提示">
+    <div class="xuan27__chapterhead">
+      <h2 class="xuan27__h2">筛选资费账单时最容易忽略的三件事</h2>
+    </div>
+    <div class="xuan27__tilegrid">
+      <div class="xuan27__panel">
+        <h3 class="xuan27__h3">一、区分“月刷”与“全年池”</h3>
+        <p class="xuan27__note" style="margin:0;">标示“月刷”的年付档位每个月补满固定额度，当月结余清零；“全年池”则把整年容量合在同一个账户里，更照顾偶尔爆发式下载的访客。</p>
+      </div>
+      <div class="xuan27__panel xuan27__panel--mist">
+        <h3 class="xuan27__h3">二、警惕低单价陷阱</h3>
+        <p class="xuan27__note" style="margin:0;">大流量月付往往账面每 GB 很便宜，但前提是您真的能用完大部分配额。日常轻度办公优先选入门档，往往总花销更省心。</p>
+      </div>
+      <div class="xuan27__panel xuan27__panel--warm">
+        <h3 class="xuan27__h3">三、主力之外留一份买断包</h3>
+        <p class="xuan27__note" style="margin:0;">筛选“买断包”可找出不设到期清零的小额方案，搭配主力月付作为临时维护应急，比一次性重金续费长期套餐更稳妥。</p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const cycleEl = document.getElementById('pfCycle');
+      const maxEl = document.getElementById('pfMax');
+      const minGbEl = document.getElementById('pfMinGb');
+      const brandEl = document.getElementById('pfBrand');
+      const resetEl = document.getElementById('pfReset');
+      const countEl = document.getElementById('pfCount');
+      const rows = Array.from(document.querySelectorAll('#planTable tbody tr'));
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('cycle') && ['all', 'monthly', 'annual', 'onetime'].includes(params.get('cycle'))) {
+        cycleEl.value = params.get('cycle');
+      }
+      if (params.get('max') && maxEl.querySelector(`option[value="${params.get('max')}"]`)) {
+        maxEl.value = params.get('max');
+      }
+      if (params.get('minGb') && minGbEl.querySelector(`option[value="${params.get('minGb')}"]`)) {
+        minGbEl.value = params.get('minGb');
+      }
+      if (params.get('brand') && brandEl.querySelector(`option[value="${params.get('brand')}"]`)) {
+        brandEl.value = params.get('brand');
+      }
+
+      const apply = () => {
+        const c = cycleEl.value;
+        const max = Number(maxEl.value);
+        const minGb = Number(minGbEl.value);
+        const b = brandEl.value;
+        let shown = 0;
+        for (const r of rows) {
+          const okCycle = c === 'all' || r.dataset.cycle === c;
+          const okCost = Number(r.dataset.cost) <= max;
+          const okGb = Number(r.dataset.gb) >= minGb;
+          const okBrand = b === 'all' || r.dataset.brand === b;
+          const show = okCycle && okCost && okGb && okBrand;
+          r.style.display = show ? '' : 'none';
+          if (show) shown++;
+        }
+        countEl.textContent = `当前显示 ${shown} / ${rows.length} 档参考套餐`;
+      };
+
+      [cycleEl, maxEl, minGbEl, brandEl].forEach((el) => el.addEventListener('change', apply));
+      resetEl.addEventListener('click', () => {
+        cycleEl.value = 'all';
+        maxEl.value = '9999';
+        minGbEl.value = '0';
+        brandEl.value = 'all';
+        apply();
+      });
+      apply();
+    })();
+  </script>
+</BaseLayout>

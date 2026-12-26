@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '选型方法论', url: '/methodology/' },
+]);
+---
+<BaseLayout
+  title="选型方法论与价格口径说明 — 机场选2027"
+  description="详细说明机场选2027 的榜单排序规则、2026-12 归档参考资费口径、环球梯八折参考价计算方式以及年付月均价展示规则。"
+  canonicalPath="/methodology/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>方法与披露</li>
+  </ul>
+
+  <div class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+    <div>
+      <p class="xuan27__eyebrow">方法论</p>
+      <h1 class="xuan27__h1">排序规则、价格口径与数据边界</h1>
+      <p class="xuan27__lead">把站点如何整理档案、如何计算年付折合月均价、哪些属于业务固定排序公开写清，方便访客自行判断。</p>
+    </div>
+  </div>
+
+  <div class="xuan27__prose">
+    <h2 class="xuan27__h2">一、排行榜顺序怎样形成</h2>
+    <p>本站当前收录 20 家核心服务商。排位由两类规则组成：第 1 至 3 位（环球梯、大佬云、云界线）与第 7 至 9 位（闪跃、极连云、光速云）按既定业务规则固定；第 4 至 6 位（神行加速、榴莲云、闪电鼠）及第 10 至 20 位在各自限定范围内部独立随机排列一次并锁存。该顺序不等同于独立测速排名，也不会在每次刷新页面时重新洗牌。</p>
+
+    <h2 class="xuan27__h2" style="margin-top:28px;">二、价格展示与月均价折算</h2>
+    <ul>
+      <li><strong>归档快照口径：</strong>本站 78 档套餐源自 2026-12 核验归档参考资料，并非实时接口抓价。实际价格、活动门槛与可用状态以各服务商结账页面为准。</li>
+      <li><strong>年付月均价优先：</strong>所有年付类方案主读数均为“年付总价 ÷ 12”的折算月均成本，并同时标明一次支付的年费总额，绝不把折算值伪装成支持按月付款。</li>
+      <li><strong>流量周期区分：</strong>标明“全年共用”的弹性年付总量包只按总流量展示，绝不把全年总量除 12 误写成月流量。</li>
+      <li><strong>参考折扣范围：</strong>只有环球梯在归档原价基础上执行统一八折参考价派生展示并附划线原价；其余 19 家服务商统一按归档原价呈现。</li>
+    </ul>
+
+    <h2 class="xuan27__h2" style="margin-top:28px;">三、关于实测数据与客观边界</h2>
+    <p>本站不会虚构测速带宽、延迟毫秒数、节点数量、流媒体解锁率或退款承诺。在没有可追溯环境记录前，页面仅围绕线路类别、支持协议、计费周期与流量规则作客观整理分析。</p>
+
+    <h2 class="xuan27__h2" style="margin-top:28px;">四、延伸阅读</h2>
+    <p>如需了解推广参数与佣金关系，请参阅<a href="/disclosure/">商业推广披露</a>；如需浏览全部服务商，请前往<a href="/rankings/">综合排行</a>或<a href="/plans/">套餐账单</a>。</p>
+  </div>
+</BaseLayout>

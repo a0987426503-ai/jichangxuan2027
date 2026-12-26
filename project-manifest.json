@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectName": "机场选2027",
+  "domain": "jichangxuan2027.click",
+  "siteUrl": "https://jichangxuan2027.click/",
+  "projectRoot": "D:\\公司赞助\\jichangxuan2027.click",
+  "phase": "TASK_06_200_COMPLETED",
+  "status": {
+    "PLANNING_COMPLETE": true,
+    "SOURCE_IMPLEMENTED": true,
+    "TASK_01_STATUS": "PASS (R4.1 四轨视觉门禁正式验收通过；藏纸·胡桃铜 Vellum & Roasted Umber + B2 暖亚麻悬浮索引卡；轨 A PASS、轨 B 12/45 复核队列无回归、轨 C 双盲审阅通过 weighted κ=0.8571；轨 D 原始 V1 FAIL 仅作为历史只读记录永久保留，未删除未改写)",
+    "SITE_ACCEPTANCE_PASS": "PASS (TASK 01-R4.1 PASS; TASK 02 10篇试生产 PASS; TASK 03 第一批50篇 PASS; TASK 04 第二批50篇+R2 PASS; TASK 05 第三批50篇+R2 PASS; TASK 06 最终40篇 ART-161..200 完成，全站累计 200/200 篇、2,222 条唯一 FAQ，待 ChatGPT 最终验收)",
+    "PRODUCTION_DEPLOYED": "NOT_DEPLOYED"
+  },
+  "taskProgress": {
+    "completedMilestones": [
+      "TASK_01_R4.1",
+      "TASK_02_PILOT_10",
+      "TASK_03_BATCH1_50",
+      "TASK_04_BATCH2_50",
+      "TASK_04_R2_FAQ_DOC_FIX",
+      "TASK_05_BATCH3_50",
+      "TASK_05_R2_MANIFEST_FIX",
+      "TASK_06_FINAL_40"
+    ],
+    "articlesPublished": 200,
+    "articlesTotalTarget": 200,
+    "articlesPending": 0,
+    "uniqueFaqsTotal": 2222,
+    "uniqueFaqBreakdown": {
+      "home": 10,
+      "centerExtra": 12,
+      "brands20": 200,
+      "articles200": 2000
+    },
+    "renderedFaqPairs": 4432,
+    "legacyVisualV1ReadOnlyArchive": {
+      "r3V1": "avg=9.90%, max=14.10%, FAIL vs jichangzz2027.mom (generatedAt=2026-12-25T02:21:10.249Z, read-only archive preserved in qa-output/visual-archive-r3/ and qa-output/visual-diff.{json,md})",
+      "r4ReadOnlyV1": "avg=9.95%, max=14.53%, FAIL (preserved read-only in qa-output/r4-gates/track-d-legacy-v1-r4.{json,md})",
+      "v2Prototype": "avg=16.44%, max=19.58% (uncalibrated research archive in qa-output/visual-audit-02/)"
+    }
+  },
+  "masterDirective": {
+    "filename": "最高指令_20261223_最终交付后ZIP备份与冗余清理永久规则更新完整版.txt",
+    "localPath": "C:\\Users\\Administrator\\Desktop\\最高指令_20261223_最终交付后ZIP备份与冗余清理永久规则更新完整版.txt",
+    "bytes": 498298,
+    "lines": 4312,
+    "chars": 204065,
+    "sha256": "CB58058055A719561B228841FF5C124F90EC59B6AA581110FB815348CD7B6C33",
+    "verifiedAt": "2026-12-24T17:58:00+08:00"
+  },
+  "environment": {
+    "os": "Windows (PowerShell 5.1)",
+    "node": "v24.21.0",
+    "npmCmd": "11.19.0",
+    "npxCmd": "11.19.0",
+    "npmPs1Note": "PowerShell blocks npm.ps1; always invoke npm.cmd / npx.cmd",
+    "git": "2.56.0.windows.1",
+    "gitRepoInitialized": false,
+    "browsers": [
+      "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    ],
+    "diskDFreeGb": 45.42
+  },
+  "agyFast": {
+    "pluginPath": "C:\\Users\\Administrator\\.gemini\\config\\plugins\\agy-fast",
+    "version": "0.4.0",
+    "reinstallRequired": false,
+    "tools": {
+      "mcp_agy-fast_fast_batch_search": "PASS",
+      "mcp_agy-fast_fast_quick_outline": "PASS",
+      "mcp_agy-fast_fast_read_slices": "PASS",
+      "mcp_agy-fast_fast_apply_edits": "PASS",
+      "mcp_agy-fast_fast_run_checks": "PASS"
+    }
+  },
+  "ssotBaseline": {
+    "coreBrandCount": 20,
+    "archivedReferencePlanCount": 78,
+    "huanqiutiPlanCount": 10,
+    "huanqiutiBan15CnyPlan": true,
+    "huanqiutiCoupon": "HQ66",
+    "huanqiutiAffiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+    "huanqiutiDiscountPolicy": "exclusive_80pct_reference",
+    "other19BrandsDiscountPolicy": "original_price_only",
+    "annualPriceDisplay": "monthly_equivalent_primary_with_total_annual_note",
+    "updatedAffiliateUrls20261220": {
+      "jilianyun": "https://vipmjj01.jlyvipaff.com/#/?code=jwCMOvQO",
+      "guangnianti": "https://gnt001.gntvipaff.cc/#/?code=bB9oEFva"
+    },
+    "rankingLocks": {
+      "1": "huanqiuti (fixed)",
+      "2": "dalaoyun (fixed)",
+      "3": "yunjixiexian (fixed)",
+      "7": "shanyue (fixed)",
+      "8": "jilianyun (fixed)",
+      "9": "guangsuyun (fixed)",
+      "4_to_6": "persisted_random_once: [shenxingjiasu, liulianyun, shandianshu]",
+      "10_to_20": "persisted_random_once: remaining 11 core brands"
+    },
+    "historical23Isolation": true,
+    "readOnlyReferenceSource": "D:\\公司赞助\\2027tiziceping.homes\\src\\data\\ (cross-checked against master directive Section 12 & 2026-12-20 updates; fresh random lock to be generated in Workflow B)"
+  },
+  "contentAndQualityRedlines": {
+    "articleTotalTarget": 200,
+    "articleBatchSize": 50,
+    "articleBatchSchedule": "50+50+50+50=200",
+    "internalShardSize": 10,
+    "parallelWorkflowsTarget": "4-6 (when supported)",
+    "pilot10GateRequired": true,
+    "pilot10MinArticleTypes": 5,
+    "faqPerArticle": 10,
+    "faqPerBrandMin": 10,
+    "faqMinChineseChars": 50,
+    "faqDomJsonLdParity": "1:1",
+    "originalityContentGates": {
+      "standard_independent": "Strict <= 10%",
+      "ranking_and_pricing_index": "Strict <= 15%",
+      "core_20_brand_profile": "Strict <= 20%",
+      "classificationTiming": "pre-registered before detection; no post-hoc reclassification"
+    },
+    "templateVisualFingerprintMaxPct": 10,
+    "zeroTolerance": [
+      "duplicate titles",
+      "duplicate/substantially similar FAQ questions or answers",
+      "40+ contiguous Chinese chars copy",
+      "whole/large paragraph copy",
+      "mechanical synonym-swap pseudo-originality",
+      "fabricated facts/tests/prices",
+      "brand-name swap template reuse"
+    ],
+    "navigationRequiredEntries": [
+      "正式文章总目录 (independent, visible desktop & mobile)",
+      "全站 FAQ/问答中心 (independent, visible desktop & mobile)"
+    ],
+    "footerMinSections": 7,
+    "telegramContact": {
+      "handle": "@swbl1100",
+      "url": "https://t.me/swbl1100",
+      "oldHandleBanned": "@ace668811",
+      "defaultPlacement": "footer"
+    },
+    "frontendRssSitemapHitsMax": 0,
+    "frontendInternalProductionTermsHitsMax": 0,
+    "brandShowcaseRestraintEnabled": true,
+    "noSingleBrandTopicNav": true,
+    "restrainedCommercialDisclosure": true,
+    "headerMinimalAndNoStatsStrip": true,
+    "finalZipBackupAndCleanupAfterDelivery": true
+  },
+  "historicalReadOnlyCorpus": {
+    "totalSiblingBlogDirs": 50,
+    "astroWithDist": 45,
+    "vitepressSourceOnlyNoDist": 5,
+    "vitepressNoDistList": [
+      "jichangdaquan.click",
+      "jichangfei.top",
+      "jichangsou.homes",
+      "jichangtu.vip",
+      "tizidaquan.mom"
+    ],
+    "centralizedStandaloneArchiveExists": false,
+    "latestReferenceBaseline": "D:\\公司赞助\\2027tiziceping.homes\\qa-output\\ (generated 2026-12-24, covered 49 sites = 44 Astro/7894 HTML + 5 VitePress/194 MD; visual-diff status FAIL max 31.03% warning)",
+    "writeForbidden": true
+  },
+  "workflowsTask01": {
+    "A": "Site DNA, original visual system, anti-template layout, logo/favicon/OG, responsive design",
+    "B": "SSOT (20 brands, 78 plans, HQT 10 plans + 80% ref fn, 2026-12-20 URLs), fresh persisted ranking lock, Zod schema & data validation",
+    "C": "Information architecture, original minimal nav (with Article Directory & FAQ Center), page templates, interactive tools, Pagefind search, internal links",
+    "D": "SEO/GEO/AEO, JSON-LD, sitemap/robots/RSS/llms endpoints, FAQ spec, CSP/headers, originality & visual-diff QA scripts"
+  },
+  "authorizationBoundaries": {
+    "currentApproval": "TASK_06_200_COMPLETED_AWAITING_FINAL_REVIEW",
+    "forbiddenUntilNextApproval": [
+      "TASK 06 / Batch 4 articles (ART-161..ART-200)",
+      "modifying any historical sibling blog",
+      "deleting/clearing existing directories or historical unique ZIPs",
+      "git init / commit / push / force push",
+      "Cloudflare Pages deploy",
+      "DNS / SSL / TLS changes",
+      "GSC / Bing Webmaster Tools operations",
+      "switching model autonomously"
+    ]
+  }
+}

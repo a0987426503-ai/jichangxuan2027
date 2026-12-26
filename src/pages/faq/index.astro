@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CENTER_EXTRA_FAQS, HOME_FAQS, getAllBrandFaqs } from '@/data';
+import { getAllArticleFaqs } from '@/data/articles';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/utils/seo';
+
+const brandFaqs = getAllBrandFaqs();
+const articleFaqs = getAllArticleFaqs();
+
+const allFaqs = [
+  ...HOME_FAQS.map((f) => ({ ...f, sourceLabel: '通用选型', sourceUrl: '/' })),
+  ...CENTER_EXTRA_FAQS.map((f) => ({ ...f, sourceLabel: '深度常识', sourceUrl: '/methodology/' })),
+  ...brandFaqs.map((f) => ({
+    ...f,
+    sourceLabel: f.brandName,
+    sourceUrl: `/brands/${f.brandSlug}/`,
+  })),
+  ...articleFaqs.map((f) => ({
+    ...f,
+    sourceLabel: f.articleTitle,
+    sourceUrl: `/articles/${f.articleSlug}/`,
+  })),
+];
+
+const categories = Array.from(new Set(allFaqs.map((f) => f.category)));
+
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: '选型首页', url: '/' },
+    { name: '全站问答中心', url: '/faq/' },
+  ]),
+  buildFaqJsonLd(allFaqs.map((f) => ({ question: f.question, answer: f.answer }))),
+];
+---
+<BaseLayout
+  title={`全站问答中心 — ${allFaqs.length} 条机场选型、资费、品牌与指南 FAQ`}
+  description={`完整汇整机场选2027 全部 ${allFaqs.length} 条去重常见问答，涵盖 ${HOME_FAQS.length} 条首页选型、${CENTER_EXTRA_FAQS.length} 条深度常识、20 家服务商专属问答 ${brandFaqs.length} 条与已上线文章问答 ${articleFaqs.length} 条。`}
+  canonicalPath="/faq/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>问答中心</li>
+  </ul>
+
+  <div class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+    <div>
+      <p class="xuan27__eyebrow">全站问答库</p>
+      <h1 class="xuan27__h1">全站问答中心</h1>
+      <p class="xuan27__lead">
+        集中收录 {allFaqs.length} 条去重问答（首页选型 {HOME_FAQS.length} 条、延伸常识 {CENTER_EXTRA_FAQS.length} 条、20 家服务商专属问答 {brandFaqs.length} 条、专题长文问答 {articleFaqs.length} 条）。支持按分类与关键词即时定位答案。
+      </p>
+    </div>
+  </div>
+
+  <section class="xuan27__chapter" aria-label="检索问答">
+    <div class="xuan27__filters">
+      <div class="xuan27__field">
+        <label for="faqCat">问答分类</label>
+        <select class="xuan27__select" id="faqCat">
+          <option value="all">全部分类（{allFaqs.length}）</option>
+          {categories.map((cat) => (
+            <option value={cat}>{cat}</option>
+          ))}
+        </select>
+      </div>
+      <div class="xuan27__field">
+        <label for="faqQuery">关键词搜索</label>
+        <input class="xuan27__input" type="search" id="faqQuery" placeholder="输入品牌名、年付、优惠码、协议、客户端等" />
+      </div>
+    </div>
+
+    <p class="xuan27__note" style="margin:0 0 14px;" id="faqCount">当前显示 {allFaqs.length} / {allFaqs.length} 条问答</p>
+
+    <div class="xuan27__faqlist" id="faqList">
+      {allFaqs.map((item, idx) => (
+        <details
+          class="xuan27__faqitem"
+          data-cat={item.category}
+          data-search={`${item.question} ${item.answer} ${item.sourceLabel} ${item.category}`.toLowerCase()}
+          open={idx < 3}
+        >
+          <summary>{item.question}</summary>
+          <div class="xuan27__faqanswer">
+            <p style="margin:0 0 8px;">{item.answer}</p>
+            <p class="xuan27__note" style="margin:0;">
+              分类：{item.category} · 归属：<a href={item.sourceUrl}>{item.sourceLabel}</a>
+            </p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const catEl = document.getElementById('faqCat');
+      const qEl = document.getElementById('faqQuery');
+      const countEl = document.getElementById('faqCount');
+      const items = Array.from(document.querySelectorAll('#faqList details'));
+
+      const apply = () => {
+        const cat = catEl.value;
+        const q = (qEl.value || '').trim().toLowerCase();
+        let shown = 0;
+        for (const el of items) {
+          const okC = cat === 'all' || el.dataset.cat === cat;
+          const okQ = !q || (el.dataset.search || '').includes(q);
+          const show = okC && okQ;
+          el.style.display = show ? '' : 'none';
+          if (show) shown++;
+        }
+        countEl.textContent = `当前显示 ${shown} / ${items.length} 条问答`;
+      };
+
+      catEl.addEventListener('change', apply);
+      qEl.addEventListener('input', apply);
+    })();
+  </script>
+</BaseLayout>

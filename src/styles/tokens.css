@@ -1,0 +1,51 @@
+:root {
+  /* R4 Aero Atlas Almanac — Vellum & Roasted Umber (original non-green editorial palette) */
+  --xuan-paper: #f1e9dc;
+  --xuan-ivory: #fcf9f3;
+  --xuan-mist: #e7dcc9;
+  --xuan-tint-warm: #ebe0cf;
+  --xuan-ink: #261e17;
+  --xuan-ink-soft: #4c3d2f;
+  --xuan-ink-muted: #554536;
+  --xuan-rule: #d2c3ad;
+  --xuan-rule-strong: #b39f82;
+
+  /* Primary accent: Roasted Copper / Antique Umber (WCAG AAA on ivory/paper) */
+  --xuan-accent: #7c441c;
+  --xuan-accent-deep: #5a2f11;
+  --xuan-accent-soft: #efe2d2;
+
+  /* Secondary warm brass-bronze for coupon codes & metadata tags */
+  --xuan-bronze: #6b4926;
+  --xuan-bronze-soft: #efe5d5;
+
+  /* Vermilion seal highlight for Rank #1 / 80% reference indicator */
+  --xuan-berry: #8b2f2a;
+  --xuan-berry-soft: #f5e6e3;
+
+  /* Semantic utility tones (zero legacy green) */
+  --xuan-ok: #36566e;
+  --xuan-warn: #8f5c14;
+  --xuan-alert: #99302c;
+
+  /* Dark Espresso-Walnut binding (footer & optional dark-spine rail) */
+  --xuan-footer-bg: #2a1f18;
+  --xuan-footer-ink: #f3eadb;
+  --xuan-footer-soft: #cbbba4;
+  --xuan-footer-rule: #4a382c;
+
+  /* Typography — Editorial Serif primary + tabular monospace indices */
+  --xuan-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "PMingLiU", Georgia, serif;
+  --xuan-font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Refined tactile radii — flat hairline aesthetic, zero box-shadow */
+  --xuan-radius-sm: 10px;
+  --xuan-radius-md: 14px;
+  --xuan-radius-lg: 18px;
+  --xuan-radius-pill: 999px;
+
+  /* Layout metrics */
+  --xuan-rail-w: 248px;
+  --xuan-stage-max: 1180px;
+  --xuan-mobbar-h: 60px;
+}

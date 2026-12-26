@@ -1,0 +1,1452 @@
+{
+  "schemaVersion": "1.0.0",
+  "siteName": "机场选2027",
+  "siteUrl": "https://jichangxuan2027.click/",
+  "sourceDirective": "最高指令_20261223_最终交付后ZIP备份与冗余清理永久规则更新完整版.txt",
+  "generatedAt": "2026-12-24T18:10:00+08:00",
+  "phase": "TASK_01_KEYWORD_MATRIX",
+  "summary": {
+    "totalClusters": 72,
+    "tierCounts": {
+      "tier1": 8,
+      "tier2": 6,
+      "tier3": 16,
+      "tier4": 29,
+      "tier5": 13
+    },
+    "brandEntityRoutesMapped": 20,
+    "plannedArticleRoutesMapped": 45,
+    "allStatusMapped": true
+  },
+  "keywords": [
+    {
+      "id": "KW-001",
+      "tier": 1,
+      "clusterName": "核心主站与选购总词",
+      "category": "core_conversion",
+      "primaryKeyword": "机场选2027",
+      "secondaryKeywords": [
+        "2027机场选购平台",
+        "机场数据归档站",
+        "机场选型工具"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/",
+      "targetRouteType": "static_home",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
+      "aeoQuestionSeed": "2027年如何用透明归档数据筛选机场服务？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-002",
+      "tier": 1,
+      "clusterName": "核心排行榜词",
+      "category": "core_conversion",
+      "primaryKeyword": "2027机场排行",
+      "secondaryKeywords": [
+        "机场排行榜2027",
+        "核心20家机场榜单",
+        "专线机场排行"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/rankings/",
+      "targetRouteType": "static_rankings",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "shanyue",
+        "jilianyun",
+        "guangsuyun"
+      ],
+      "aeoQuestionSeed": "2027年机场排行按哪些透明口径进行分类？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-003",
+      "tier": 1,
+      "clusterName": "核心套餐筛选词",
+      "category": "core_conversion",
+      "primaryKeyword": "2027机场套餐对比",
+      "secondaryKeywords": [
+        "机场价格表2027",
+        "78份归档套餐对比",
+        "按流量筛选机场"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/plans/",
+      "targetRouteType": "static_plans",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue",
+        "liulianyun"
+      ],
+      "aeoQuestionSeed": "不同预算与流量需求下如何筛选合适的机场套餐？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-004",
+      "tier": 1,
+      "clusterName": "核心决策框架文章",
+      "category": "core_conversion",
+      "primaryKeyword": "2027机场推荐",
+      "secondaryKeywords": [
+        "2027稳定机场推荐",
+        "机场选购指南",
+        "好用机场怎么选"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/airport-selection-framework-2027/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "2027年选购机场应该先看线路还是先看计费规则？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-005",
+      "tier": 1,
+      "clusterName": "交互工具与计算器",
+      "category": "core_conversion",
+      "primaryKeyword": "机场流量成本计算器",
+      "secondaryKeywords": [
+        "单GB价格计算",
+        "年付月付折算工具",
+        "选型匹配器"
+      ],
+      "searchIntent": "transactional",
+      "targetUrl": "/tools/",
+      "targetRouteType": "static_tools",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue"
+      ],
+      "aeoQuestionSeed": "怎样快速折算按月重置、全年总量池与买断包的单GB成本？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-006",
+      "tier": 1,
+      "clusterName": "双品牌横向比对工具",
+      "category": "core_conversion",
+      "primaryKeyword": "机场对比工具",
+      "secondaryKeywords": [
+        "机场套餐并排对比",
+        "协议线路差异对比",
+        "品牌参数对照"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/compare/",
+      "targetRouteType": "static_compare",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
+      "aeoQuestionSeed": "对比两家机场品牌时最容易忽略哪三个计费字段？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-007",
+      "tier": 1,
+      "clusterName": "全站常见问题总枢纽",
+      "category": "core_conversion",
+      "primaryKeyword": "机场常见问题FAQ",
+      "secondaryKeywords": [
+        "机场选购问答",
+        "代理配置FAQ",
+        "订阅排障问答"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/faq/",
+      "targetRouteType": "static_faq",
+      "entityLinks": [],
+      "aeoQuestionSeed": "首次了解机场订阅前最关键的十个基础问题是什么？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-008",
+      "tier": 1,
+      "clusterName": "文章知识库总目录",
+      "category": "core_conversion",
+      "primaryKeyword": "机场知识库与教程目录",
+      "secondaryKeywords": [
+        "正式文章总目录",
+        "代理配置教程汇总",
+        "线路科普文章"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/articles/",
+      "targetRouteType": "static_articles_index",
+      "entityLinks": [],
+      "aeoQuestionSeed": "如何按客户端、线路、品牌、场景与排障主题快速检索教程？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-009",
+      "tier": 2,
+      "clusterName": "梯子选购大词",
+      "category": "ladder_head",
+      "primaryKeyword": "2027梯子推荐",
+      "secondaryKeywords": [
+        "长期稳定梯子",
+        "2027好用梯子",
+        "靠谱梯子怎么选"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/stable-ladder-selection-guide-2027/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "2027年挑选长期稳定梯子应该关注哪些可核对指标？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-010",
+      "tier": 2,
+      "clusterName": "科学上网总词",
+      "category": "ladder_head",
+      "primaryKeyword": "2027科学上网工具怎么选",
+      "secondaryKeywords": [
+        "科学上网方案",
+        "跨境网络代理入门",
+        "科学上网预算"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/2027-ladder-market-pricing-structure/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue",
+        "jilianyun",
+        "langwang"
+      ],
+      "aeoQuestionSeed": "2027年主流科学上网服务大致分哪些价格带？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-011",
+      "tier": 2,
+      "clusterName": "性价比大词",
+      "category": "ladder_head",
+      "primaryKeyword": "高性价比机场推荐",
+      "secondaryKeywords": [
+        "便宜机场推荐",
+        "合理价格底线",
+        "避开超售低价"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/cheap-airport-cost-floor-analysis/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "jilianyun",
+        "shanyue",
+        "guangnianti"
+      ],
+      "aeoQuestionSeed": "如何分辨真正高性价比的套餐与过低报价超售风险？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-012",
+      "tier": 2,
+      "clusterName": "按量与买断大词",
+      "category": "ladder_head",
+      "primaryKeyword": "按量付费机场推荐",
+      "secondaryKeywords": [
+        "不限时梯子",
+        "流量买断包",
+        "不清零机场"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/pay-as-you-go-vs-subscription-model/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "tiziyun",
+        "langwang"
+      ],
+      "aeoQuestionSeed": "一年总用量不到300GB时买断包比月付划算吗？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-013",
+      "tier": 2,
+      "clusterName": "备用梯子大词",
+      "category": "ladder_head",
+      "primaryKeyword": "备用机场怎么选",
+      "secondaryKeywords": [
+        "冷备梯子推荐",
+        "防失联双线备份",
+        "低成本保活套餐"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/backup-airport-necessity-and-sizing/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "shanyue",
+        "huanqiuti",
+        "tiziyun",
+        "kuaili"
+      ],
+      "aeoQuestionSeed": "日常主力用户配置备用机场的最低成本方案是什么？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-014",
+      "tier": 2,
+      "clusterName": "排行解读大词",
+      "category": "ladder_head",
+      "primaryKeyword": "2027机场排行榜怎么看",
+      "secondaryKeywords": [
+        "机场排名标准",
+        "理性看榜单",
+        "固定口径说明"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/airport-ranking-methodology-explained/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "阅读机场排行榜时为什么要把归档快照和个人需求分开？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-015",
+      "tier": 3,
+      "clusterName": "跨平台客户端总选型",
+      "category": "client_binding",
+      "primaryKeyword": "2027代理客户端推荐",
+      "secondaryKeywords": [
+        "Mihomo FlClash sing-box",
+        "多平台客户端对照"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/mihomo-flclash-singbox-comparison-2027/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "Mihomo、FlClash与sing-box分别适合哪类设备与用户？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-016",
+      "tier": 3,
+      "clusterName": "Clash Verge Rev",
+      "category": "client_binding",
+      "primaryKeyword": "Clash Verge Rev教程",
+      "secondaryKeywords": [
+        "Clash Verge Rev下载配置",
+        "Clash Verge Rev订阅导入",
+        "Clash桌面端"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/clash-verge-rev-setup-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "Clash Verge Rev导入订阅后需要优先检查哪三项设置？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-017",
+      "tier": 3,
+      "clusterName": "Clash Verge Rev TUN",
+      "category": "client_binding",
+      "primaryKeyword": "Clash Verge Rev TUN模式",
+      "secondaryKeywords": [
+        "Clash服务模式安装",
+        "虚拟网卡代理"
+      ],
+      "searchIntent": "troubleshooting",
+      "targetUrl": "/articles/clash-verge-rev-tun-service-mode/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "开启Clash Verge Rev的TUN模式前为什么需要服务模式？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-018",
+      "tier": 3,
+      "clusterName": "Mihomo内核",
+      "category": "client_binding",
+      "primaryKeyword": "Mihomo内核配置教程",
+      "secondaryKeywords": [
+        "Clash Meta核心",
+        "Mihomo YAML配置"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/mihomo-party-core-configuration-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "Mihomo配置文件中DNS、sniff与rule-providers各负责什么？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-019",
+      "tier": 3,
+      "clusterName": "FlClash",
+      "category": "client_binding",
+      "primaryKeyword": "FlClash使用教程",
+      "secondaryKeywords": [
+        "FlClash安卓配置",
+        "FlClash桌面端"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/flclash-android-desktop-setup/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "在Android上使用FlClash如何配置分应用代理与后台保活？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-020",
+      "tier": 3,
+      "clusterName": "Shadowrocket小火箭",
+      "category": "client_binding",
+      "primaryKeyword": "Shadowrocket小火箭教程",
+      "secondaryKeywords": [
+        "iOS小火箭配置",
+        "Shadowrocket订阅导入"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/shadowrocket-ios-beginner-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "首次使用Shadowrocket导入订阅后如何合理选择测速类型？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-021",
+      "tier": 3,
+      "clusterName": "v2rayN Windows",
+      "category": "client_binding",
+      "primaryKeyword": "v2rayN配置教程",
+      "secondaryKeywords": [
+        "v2rayN双核心",
+        "Windows v2rayN使用"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/v2rayn-windows-complete-manual/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "v2rayN中Xray与sing-box双核心应该如何按协议切换？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-022",
+      "tier": 3,
+      "clusterName": "v2rayNG Android",
+      "category": "client_binding",
+      "primaryKeyword": "v2rayNG安卓教程",
+      "secondaryKeywords": [
+        "v2rayNG分应用代理",
+        "Android v2rayNG"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/v2rayng-android-setup-and-rules/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "v2rayNG如何把国内银行与微信App设为直连绕过？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-023",
+      "tier": 3,
+      "clusterName": "Stash Apple生态",
+      "category": "client_binding",
+      "primaryKeyword": "Stash配置教程",
+      "secondaryKeywords": [
+        "Stash iOS教程",
+        "Stash macOS覆写"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/stash-ios-macos-clash-workflow/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "Stash覆写脚本相比直接修改订阅文件有什么长期优势？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-024",
+      "tier": 3,
+      "clusterName": "sing-box",
+      "category": "client_binding",
+      "primaryKeyword": "sing-box教程",
+      "secondaryKeywords": [
+        "sing-box JSON配置",
+        "sing-box客户端"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/sing-box-client-config-basics/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "从Clash YAML迁移到sing-box JSON核心要改哪四部分？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-025",
+      "tier": 3,
+      "clusterName": "Clash Mi",
+      "category": "client_binding",
+      "primaryKeyword": "Clash Mi教程",
+      "secondaryKeywords": [
+        "Clash Mi iOS",
+        "Clash Mi Android"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/clash-mi-ios-android-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "Clash Mi在移动端如何通过轻量规则降低内存占用？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-026",
+      "tier": 3,
+      "clusterName": "Hiddify",
+      "category": "client_binding",
+      "primaryKeyword": "Hiddify使用教程",
+      "secondaryKeywords": [
+        "Hiddify跨平台",
+        "Hiddify订阅导入"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/hiddify-cross-platform-tutorial/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "零基础多设备用户使用Hiddify有什么便利与功能边界？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-027",
+      "tier": 3,
+      "clusterName": "Karing",
+      "category": "client_binding",
+      "primaryKeyword": "Karing教程",
+      "secondaryKeywords": [
+        "Karing多订阅",
+        "Karing分流模板"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/karing-client-setup-and-rules/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "Karing如何把主力与备用两个机场订阅聚合到统一视图？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-028",
+      "tier": 3,
+      "clusterName": "OpenClash软路由",
+      "category": "client_binding",
+      "primaryKeyword": "OpenClash配置教程",
+      "secondaryKeywords": [
+        "OpenWrt旁路由",
+        "软路由代理配置"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/openclash-openwrt-router-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "家用软路由部署OpenClash前需要满足什么内存与拓扑条件？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-029",
+      "tier": 3,
+      "clusterName": "分系统客户端对比",
+      "category": "client_binding",
+      "primaryKeyword": "Windows梯子客户端对比",
+      "secondaryKeywords": [
+        "macOS代理客户端推荐",
+        "iOS梯子客户端对比",
+        "Android代理客户端对比"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/windows-proxy-clients-comparison/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "Windows平台选Clash Verge Rev、v2rayN还是Karing？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-030",
+      "tier": 3,
+      "clusterName": "终端与开发工具",
+      "category": "client_binding",
+      "primaryKeyword": "Git和终端代理设置",
+      "secondaryKeywords": [
+        "Docker代理配置",
+        "WSL2代理设置教程",
+        "macOS终端代理设置"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/git-terminal-ssh-proxy-configuration/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "为什么浏览器能连网而Git、npm和SSH却需要单独设置代理？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-031",
+      "tier": 4,
+      "clusterName": "96元年付档对比",
+      "category": "pricing_conversion",
+      "primaryKeyword": "年付96元专线机场对比",
+      "secondaryKeywords": [
+        "96元年付机场对比",
+        "60GB/月年付",
+        "入门年付档"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/annual-96-six-brands-comparison/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "shenxingjiasu",
+        "liulianyun",
+        "shandianshu"
+      ],
+      "aeoQuestionSeed": "同为年付96元每月60GB，六家专线品牌的主要差异在哪里？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-032",
+      "tier": 4,
+      "clusterName": "90元以内年付档",
+      "category": "pricing_conversion",
+      "primaryKeyword": "90元以内年付机场对比",
+      "secondaryKeywords": [
+        "89元年付机场",
+        "90元年付70GB"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/under-90-annual-brands-comparison/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "guangnianti",
+        "tiziyun",
+        "sujie"
+      ],
+      "aeoQuestionSeed": "光年梯、梯子云与速界的89至90元年付档流量怎么对比？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-033",
+      "tier": 4,
+      "clusterName": "月付20元主流档",
+      "category": "pricing_conversion",
+      "primaryKeyword": "月付20元机场推荐",
+      "secondaryKeywords": [
+        "月付18元机场",
+        "100GB到150GB月付"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/budget-20-cny-monthly-selection/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "jilianyun",
+        "guangsuyun",
+        "guangnianti",
+        "muguangjiasu",
+        "lingdongyun"
+      ],
+      "aeoQuestionSeed": "月付18到25元档位通常能买到多大月配额和什么协议？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-034",
+      "tier": 4,
+      "clusterName": "月付40元进阶档",
+      "category": "pricing_conversion",
+      "primaryKeyword": "月付40元机场推荐",
+      "secondaryKeywords": [
+        "250GB月付",
+        "300GB月付套餐"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/mid-tier-40-50-cny-monthly-analysis/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "dalaoyun",
+        "shenxingjiasu",
+        "liulianyun",
+        "shandianshu",
+        "shanyue",
+        "feiv"
+      ],
+      "aeoQuestionSeed": "月付40至50元档适合家庭多设备还是高频流媒体场景？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-035",
+      "tier": 4,
+      "clusterName": "500GB+大流量档",
+      "category": "pricing_conversion",
+      "primaryKeyword": "大流量机场套餐对比",
+      "secondaryKeywords": [
+        "500GB大流量机场",
+        "600GB到1200GB月付"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/high-volume-500gb-brands-comparison/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "liulianyun",
+        "shandianshu",
+        "shenxingjiasu",
+        "shanyue",
+        "feiv"
+      ],
+      "aeoQuestionSeed": "月用量超过500GB时哪些归档套餐的单GB原价更低？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-036",
+      "tier": 4,
+      "clusterName": "不限时买断专题",
+      "category": "pricing_conversion",
+      "primaryKeyword": "不限时流量包机场对比",
+      "secondaryKeywords": [
+        "一次性不清零套餐",
+        "买断包单价对比"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/onetime-package-eight-brands-comparison/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "tiziyun",
+        "langwang",
+        "muguangjiasu",
+        "yinxingren",
+        "lingdongyun",
+        "feiv"
+      ],
+      "aeoQuestionSeed": "支持一次性不限时买断流量包的核心品牌各自什么价位？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-037",
+      "tier": 4,
+      "clusterName": "全年总量池专题",
+      "category": "pricing_conversion",
+      "primaryKeyword": "全年总量池机场对比",
+      "secondaryKeywords": [
+        "annual_pool套餐",
+        "1TB全年弹性流量"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/annual-pool-three-brands-comparison/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "shanyue",
+        "muguangjiasu",
+        "lingdongyun"
+      ],
+      "aeoQuestionSeed": "全年共用总量池相比按月重置套餐适合哪些淡旺季用户？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-038",
+      "tier": 4,
+      "clusterName": "单GB成本与计费规则",
+      "category": "pricing_conversion",
+      "primaryKeyword": "机场单GB成本计算",
+      "secondaryKeywords": [
+        "年付月均价怎么读",
+        "流量重置规则",
+        "优惠码汇总2027"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/unit-gb-cost-calculation-method/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun"
+      ],
+      "aeoQuestionSeed": "轻度用户计算单GB成本时为什么要把未用完流量折算进去？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-039",
+      "tier": 4,
+      "clusterName": "学生党预算档",
+      "category": "pricing_conversion",
+      "primaryKeyword": "学生党机场推荐",
+      "secondaryKeywords": [
+        "学生年付套餐",
+        "低预算机场选择"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/student-budget-annual-plan-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "guangsuyun",
+        "guangnianti"
+      ],
+      "aeoQuestionSeed": "学生党每月60GB流量足够查资料、用AI与看网课吗？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-040",
+      "tier": 4,
+      "clusterName": "品牌档案：环球梯",
+      "category": "brand_entity",
+      "primaryKeyword": "环球梯机场",
+      "secondaryKeywords": [
+        "环球梯套餐",
+        "环球梯价格",
+        "环球梯评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/huanqiuti/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "huanqiuti"
+      ],
+      "aeoQuestionSeed": "环球梯当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-041",
+      "tier": 4,
+      "clusterName": "品牌档案：大佬云",
+      "category": "brand_entity",
+      "primaryKeyword": "大佬云机场",
+      "secondaryKeywords": [
+        "大佬云套餐",
+        "大佬云价格",
+        "大佬云评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/dalaoyun/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "dalaoyun"
+      ],
+      "aeoQuestionSeed": "大佬云当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-042",
+      "tier": 4,
+      "clusterName": "品牌档案：云界线",
+      "category": "brand_entity",
+      "primaryKeyword": "云界线机场",
+      "secondaryKeywords": [
+        "云界线套餐",
+        "云界线价格",
+        "云界线评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/yunjixiexian/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "yunjixiexian"
+      ],
+      "aeoQuestionSeed": "云界线当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-043",
+      "tier": 4,
+      "clusterName": "品牌档案：神行加速",
+      "category": "brand_entity",
+      "primaryKeyword": "神行加速机场",
+      "secondaryKeywords": [
+        "神行加速套餐",
+        "神行加速价格",
+        "神行加速评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/shenxingjiasu/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "shenxingjiasu"
+      ],
+      "aeoQuestionSeed": "神行加速当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-044",
+      "tier": 4,
+      "clusterName": "品牌档案：榴莲云",
+      "category": "brand_entity",
+      "primaryKeyword": "榴莲云机场",
+      "secondaryKeywords": [
+        "榴莲云套餐",
+        "榴莲云价格",
+        "榴莲云评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/liulianyun/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "liulianyun"
+      ],
+      "aeoQuestionSeed": "榴莲云当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-045",
+      "tier": 4,
+      "clusterName": "品牌档案：闪电鼠",
+      "category": "brand_entity",
+      "primaryKeyword": "闪电鼠机场",
+      "secondaryKeywords": [
+        "闪电鼠套餐",
+        "闪电鼠价格",
+        "闪电鼠评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/shandianshu/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "shandianshu"
+      ],
+      "aeoQuestionSeed": "闪电鼠当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-046",
+      "tier": 4,
+      "clusterName": "品牌档案：闪跃",
+      "category": "brand_entity",
+      "primaryKeyword": "闪跃机场",
+      "secondaryKeywords": [
+        "闪跃套餐",
+        "闪跃价格",
+        "闪跃评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/shanyue/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "shanyue"
+      ],
+      "aeoQuestionSeed": "闪跃当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-047",
+      "tier": 4,
+      "clusterName": "品牌档案：极连云",
+      "category": "brand_entity",
+      "primaryKeyword": "极连云机场",
+      "secondaryKeywords": [
+        "极连云套餐",
+        "极连云价格",
+        "极连云评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/jilianyun/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "jilianyun"
+      ],
+      "aeoQuestionSeed": "极连云当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-048",
+      "tier": 4,
+      "clusterName": "品牌档案：光速云",
+      "category": "brand_entity",
+      "primaryKeyword": "光速云机场",
+      "secondaryKeywords": [
+        "光速云套餐",
+        "光速云价格",
+        "光速云评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/guangsuyun/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "guangsuyun"
+      ],
+      "aeoQuestionSeed": "光速云当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-049",
+      "tier": 4,
+      "clusterName": "品牌档案：暮光加速",
+      "category": "brand_entity",
+      "primaryKeyword": "暮光加速机场",
+      "secondaryKeywords": [
+        "暮光加速套餐",
+        "暮光加速价格",
+        "暮光加速评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/muguangjiasu/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "muguangjiasu"
+      ],
+      "aeoQuestionSeed": "暮光加速当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-050",
+      "tier": 4,
+      "clusterName": "品牌档案：浪网",
+      "category": "brand_entity",
+      "primaryKeyword": "浪网机场",
+      "secondaryKeywords": [
+        "浪网套餐",
+        "浪网价格",
+        "浪网评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/langwang/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "langwang"
+      ],
+      "aeoQuestionSeed": "浪网当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-051",
+      "tier": 4,
+      "clusterName": "品牌档案：光年梯",
+      "category": "brand_entity",
+      "primaryKeyword": "光年梯机场",
+      "secondaryKeywords": [
+        "光年梯套餐",
+        "光年梯价格",
+        "光年梯评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/guangnianti/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "guangnianti"
+      ],
+      "aeoQuestionSeed": "光年梯当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-052",
+      "tier": 4,
+      "clusterName": "品牌档案：隐形人",
+      "category": "brand_entity",
+      "primaryKeyword": "隐形人机场",
+      "secondaryKeywords": [
+        "隐形人套餐",
+        "隐形人价格",
+        "隐形人评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/yinxingren/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "yinxingren"
+      ],
+      "aeoQuestionSeed": "隐形人当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-053",
+      "tier": 4,
+      "clusterName": "品牌档案：灵动云",
+      "category": "brand_entity",
+      "primaryKeyword": "灵动云机场",
+      "secondaryKeywords": [
+        "灵动云套餐",
+        "灵动云价格",
+        "灵动云评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/lingdongyun/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "lingdongyun"
+      ],
+      "aeoQuestionSeed": "灵动云当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-054",
+      "tier": 4,
+      "clusterName": "品牌档案：快狸",
+      "category": "brand_entity",
+      "primaryKeyword": "快狸机场",
+      "secondaryKeywords": [
+        "快狸套餐",
+        "快狸价格",
+        "快狸评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/kuaili/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "kuaili"
+      ],
+      "aeoQuestionSeed": "快狸当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-055",
+      "tier": 4,
+      "clusterName": "品牌档案：可信云",
+      "category": "brand_entity",
+      "primaryKeyword": "可信云机场",
+      "secondaryKeywords": [
+        "可信云套餐",
+        "可信云价格",
+        "可信云评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/kexinyun/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "kexinyun"
+      ],
+      "aeoQuestionSeed": "可信云当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-056",
+      "tier": 4,
+      "clusterName": "品牌档案：速界",
+      "category": "brand_entity",
+      "primaryKeyword": "速界机场",
+      "secondaryKeywords": [
+        "速界套餐",
+        "速界价格",
+        "速界评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/sujie/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "sujie"
+      ],
+      "aeoQuestionSeed": "速界当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-057",
+      "tier": 4,
+      "clusterName": "品牌档案：梯子云",
+      "category": "brand_entity",
+      "primaryKeyword": "梯子云机场",
+      "secondaryKeywords": [
+        "梯子云套餐",
+        "梯子云价格",
+        "梯子云评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/tiziyun/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "tiziyun"
+      ],
+      "aeoQuestionSeed": "梯子云当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-058",
+      "tier": 4,
+      "clusterName": "品牌档案：飞V",
+      "category": "brand_entity",
+      "primaryKeyword": "飞V机场",
+      "secondaryKeywords": [
+        "飞V套餐",
+        "飞V价格",
+        "飞V评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/feiv/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "feiv"
+      ],
+      "aeoQuestionSeed": "飞V当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-059",
+      "tier": 4,
+      "clusterName": "品牌档案：边缘节点",
+      "category": "brand_entity",
+      "primaryKeyword": "边缘节点机场",
+      "secondaryKeywords": [
+        "边缘节点套餐",
+        "边缘节点价格",
+        "边缘节点评测"
+      ],
+      "searchIntent": "navigational",
+      "targetUrl": "/brands/bianyuanjiedian/",
+      "targetRouteType": "static_brand_profile",
+      "entityLinks": [
+        "bianyuanjiedian"
+      ],
+      "aeoQuestionSeed": "边缘节点当前的归档套餐、线路类型与协议配置有哪些？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-060",
+      "tier": 5,
+      "clusterName": "线路架构技术词",
+      "category": "tech_and_scenario",
+      "primaryKeyword": "IEPL IPLC BGP区别",
+      "secondaryKeywords": [
+        "直连 中转 专线区别",
+        "BGP多线入口是什么意思",
+        "三网跨境线路区别"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/iepl-iplc-bgp-line-architecture/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "IEPL物理专线、IPLC与公网BGP中转在丢包和价格上差在哪？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-061",
+      "tier": 5,
+      "clusterName": "协议选型技术词",
+      "category": "tech_and_scenario",
+      "primaryKeyword": "VLESS Trojan Shadowsocks对比",
+      "secondaryKeywords": [
+        "VLESS协议优势",
+        "Hysteria2协议是什么",
+        "VLESS Reality原理"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/vless-vs-trojan-vs-shadowsocks/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
+      "aeoQuestionSeed": "2027年日常客户端配置应该优先用VLESS还是Trojan协议？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-062",
+      "tier": 5,
+      "clusterName": "IP与地区技术词",
+      "category": "tech_and_scenario",
+      "primaryKeyword": "原生IP和广播IP区别",
+      "secondaryKeywords": [
+        "机场节点地区怎么选",
+        "独享IP和共享IP区别",
+        "节点倍率怎么算"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/native-ip-vs-broadcast-ip-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "原生IP与广播IP的区别对流媒体和AI风控有多大影响？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-063",
+      "tier": 5,
+      "clusterName": "分流与DNS技术词",
+      "category": "tech_and_scenario",
+      "primaryKeyword": "Fake-IP和Redir-Host区别",
+      "secondaryKeywords": [
+        "DoH和DoT区别",
+        "GeoSite GeoIP规则区别",
+        "智能分流原理"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/fake-ip-vs-redir-host-modes/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "Fake-IP与Redir-Host两种DNS解析模式各自适合什么场景？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-064",
+      "tier": 5,
+      "clusterName": "AI办公场景词",
+      "category": "tech_and_scenario",
+      "primaryKeyword": "ChatGPT Claude节点怎么选",
+      "secondaryKeywords": [
+        "Gemini节点选择",
+        "Claude防封节点原则",
+        "Cursor代理配置"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/ai-tools-chatgpt-claude-gemini-setup/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "日常使用ChatGPT、Claude与Gemini为什么建议固定单一地区节点？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-065",
+      "tier": 5,
+      "clusterName": "流媒体场景词",
+      "category": "tech_and_scenario",
+      "primaryKeyword": "Netflix节点选择",
+      "secondaryKeywords": [
+        "YouTube 4K卡顿原因",
+        "Disney+节点打不开",
+        "TikTok网络环境设置"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/netflix-4k-region-unlock-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "看Netflix 4K和YouTube高码率视频需要重点关注哪些网络指标？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-066",
+      "tier": 5,
+      "clusterName": "办公与家庭场景词",
+      "category": "tech_and_scenario",
+      "primaryKeyword": "外贸机场怎么选",
+      "secondaryKeywords": [
+        "科研学术网络配置",
+        "家庭多设备机场流量",
+        "Zoom远程办公节点"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/foreign-trade-email-and-erp-workflow/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "langwang"
+      ],
+      "aeoQuestionSeed": "外贸与远程办公选节点时为什么抖动比峰值速度更关键？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-067",
+      "tier": 5,
+      "clusterName": "主备搭配场景词",
+      "category": "tech_and_scenario",
+      "primaryKeyword": "主备机场搭配方案",
+      "secondaryKeywords": [
+        "轻度使用机场推荐",
+        "4K视频消耗多少流量"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/primary-and-backup-combo-design/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "shanyue",
+        "jilianyun"
+      ],
+      "aeoQuestionSeed": "一套月付主力搭配小额买断或5GB保活包的年度冗余成本是多少？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-068",
+      "tier": 5,
+      "clusterName": "VPN对比扩展词",
+      "category": "risk_and_vpn",
+      "primaryKeyword": "VPN和机场区别",
+      "secondaryKeywords": [
+        "商业VPN和机场对比",
+        "代理和传统VPN"
+      ],
+      "searchIntent": "informational",
+      "targetUrl": "/articles/vpn-vs-airport-proxy-differences/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "传统海外商业VPN与订阅制机场代理在分流与价格上有什么根本差异？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-069",
+      "tier": 5,
+      "clusterName": "订阅与超时排障词",
+      "category": "risk_and_vpn",
+      "primaryKeyword": "订阅更新失败怎么办",
+      "secondaryKeywords": [
+        "节点有延迟但上不了网",
+        "TUN模式没网怎么办",
+        "系统时间不对节点连不上"
+      ],
+      "searchIntent": "troubleshooting",
+      "targetUrl": "/articles/subscription-fetch-and-timeout-guide/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "机场订阅链接拉取失败或节点全超时时应按什么顺序排查？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-070",
+      "tier": 5,
+      "clusterName": "DNS与分流故障词",
+      "category": "risk_and_vpn",
+      "primaryKeyword": "DNS污染排查方法",
+      "secondaryKeywords": [
+        "开代理国内网站变慢",
+        "开代理微信图片打不开",
+        "IPv6泄漏怎么解决"
+      ],
+      "searchIntent": "troubleshooting",
+      "targetUrl": "/articles/dns-pollution-and-hijack-troubleshooting/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "不用专业抓包工具怎么快速判断本地网络是否存在DNS污染？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-071",
+      "tier": 5,
+      "clusterName": "风险避坑与隐私词",
+      "category": "risk_and_vpn",
+      "primaryKeyword": "机场避坑指南",
+      "secondaryKeywords": [
+        "机场跑路征兆",
+        "机场退款政策怎么看",
+        "订阅链接泄露怎么办",
+        "防仿冒机场官网方法"
+      ],
+      "searchIntent": "commercial_investigation",
+      "targetUrl": "/articles/airport-pitfall-and-risk-checklist-2027/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [],
+      "aeoQuestionSeed": "下单前有哪些可快速核对的条款和风险信号可以降低踩坑概率？",
+      "status": "mapped"
+    },
+    {
+      "id": "KW-072",
+      "tier": 5,
+      "clusterName": "优惠码与预付风控词",
+      "category": "risk_and_vpn",
+      "primaryKeyword": "机场优惠码失效原因",
+      "secondaryKeywords": [
+        "年付机场风控建议",
+        "机场隐私保护建议",
+        "机场流量消耗异常排查"
+      ],
+      "searchIntent": "troubleshooting",
+      "targetUrl": "/articles/airport-coupon-invalid-reasons/",
+      "targetRouteType": "planned_article",
+      "entityLinks": [
+        "huanqiuti",
+        "dalaoyun",
+        "guangnianti"
+      ],
+      "aeoQuestionSeed": "机场结账时优惠码提示无效通常由哪五类常见原因造成？",
+      "status": "mapped"
+    }
+  ]
+}

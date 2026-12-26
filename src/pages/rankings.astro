@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PriceDisplay from '@/components/PriceDisplay.astro';
+import { BRANDS, getBrandProfile, getPlansByBrand } from '@/data';
+import { getBrandEntryPrice } from '@/data/pricing';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const items = BRANDS.map((b) => {
+  const bPlans = getPlansByBrand(b.slug);
+  return {
+    brand: b,
+    profile: getBrandProfile(b.slug),
+    planCount: bPlans.length,
+    entryPrice: getBrandEntryPrice(b, bPlans),
+  };
+});
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '综合排行', url: '/rankings/' },
+]);
+---
+<BaseLayout
+  title="2027 机场综合排行榜 — 20 家服务商完整档案与参考起步价"
+  description="完整列出机场选2027 收录的 20 家核心机场排位、线路属性、支持协议、参考起步月均价与优惠码说明，并公开排序规则边界。"
+  canonicalPath="/rankings/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>综合排行</li>
+  </ul>
+
+  <div class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+    <div>
+      <p class="xuan27__eyebrow">20 家服务商</p>
+      <h1 class="xuan27__h1">2027 机场综合排行与选型总览</h1>
+      <p class="xuan27__lead">
+        本站榜单由既定业务固定位次与一次性随机锁存组合构成：第 1 至 3 位与第 7 至 9 位固定，第 4 至 6 位及第 10 至 20 位在各自组内独立随机排列并持久化。该排序不是独立测速结果，请选择适合自身预算与计费周期的方案。
+      </p>
+      <div class="xuan27__actions">
+        <a class="xuan27__btn" href="/plans/">按周期与预算筛套餐</a>
+        <a class="xuan27__btn xuan27__btn--ghost" href="/compare/">双品牌横向比对</a>
+        <a class="xuan27__btn xuan27__btn--ghost" href="/methodology/">查看排序说明</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="xuan27__chapter" aria-label="完整 20 家排行名录">
+    <div class="xuan27__chapterhead">
+      <h2 class="xuan27__h2">全部 20 家核心名录</h2>
+      <span class="xuan27__tag">2026-12 归档参考口径</span>
+    </div>
+    <ol class="xuan27__ledger">
+      {items.map(({ brand, profile, planCount, entryPrice }) => (
+        <li class={`xuan27__ledgeritem${brand.rank === 1 ? ' xuan27__ledgeritem--lead' : ''}`}>
+          <span class="xuan27__rankno" aria-label={`第 ${brand.rank} 名`}>{String(brand.rank).padStart(2, '0')}</span>
+          <div class="xuan27__brandcell">
+            <a class="xuan27__brandtitle" href={`/brands/${brand.slug}/`}>
+              <span>{brand.name}</span>
+              {brand.discountPolicy === 'exclusive_80pct_reference' && (
+                <span class="xuan27__tag xuan27__tag--berry">8折参考</span>
+              )}
+            </a>
+            <p class="xuan27__note" style="margin-top:4px;">{profile.tagline}</p>
+          </div>
+          <dl class="xuan27__specdl">
+            <div>
+              <dt>线路 / 协议</dt>
+              <dd>{brand.lineType} · {brand.protocol}</dd>
+            </div>
+            <div>
+              <dt>归档档位 / 优惠码</dt>
+              <dd>{planCount} 档 · {brand.couponCode ?? '无公开码'}</dd>
+            </div>
+          </dl>
+          <PriceDisplay price={entryPrice} />
+          <div class="xuan27__ledgeract" style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="xuan27__btn xuan27__btn--ghost" href={`/brands/${brand.slug}/`}>档案</a>
+            <a
+              class="xuan27__btn"
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+            >
+              前往注册
+            </a>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="xuan27__note">
+      提示：外部“前往注册”链接包含推广参数，详见<a href="/disclosure/">商业推广披露</a>。只有环球梯显示八折参考价并附原价对照，其余 19 家均为归档原价。
+    </p>
+  </section>
+</BaseLayout>

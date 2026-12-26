@@ -1,0 +1,142 @@
+{
+  "id": "ART-069",
+  "slug": "nikki-mihomo-openwrt-comparison",
+  "title": "OpenWrt 路由代理方案对比：OpenClash、Nikki与PassWall核心差异",
+  "topic": "clients",
+  "articleType": "how_to_tutorial",
+  "primaryKeyword": "OpenWrt代理插件对比",
+  "searchIntent": "informational",
+  "relatedBrands": [],
+  "description": "面向准备部署或升级OpenWrt软路由的用户，从插件维护活跃度、内存占用表现、防火墙nftables底层兼容性与配置心智模型四个维度横向拆解OpenClash、Nikki与PassWall。",
+  "publishedAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "readingMinutes": 7,
+  "lead": "OpenWrt发展到防火墙4（firewall4）全面转向nftables的时代后，路由代理插件的江湖已经不再是OpenClash一家独大。精简克制的Nikki（早期常见名MihomoTProxy）与老牌稳健的PassWall各自吸引了一大批忠实拥趸。挑路由插件不是看谁设置菜单最多，而是看谁跟你的固件版本和硬件内存最合拍。",
+  "relatedSlugs": [
+    "openclash-openwrt-router-guide",
+    "mihomo-party-core-configuration-guide",
+    "ipv6-dual-stack-proxy-impact"
+  ],
+  "keyTakeaways": [
+    "新版OpenWrt（22.03及以后）默认采用firewall4与nftables框架，优先选择原生兼容nftables的插件能避开大量规则冲突。",
+    "OpenClash功能最为庞杂直观，适合喜欢图形化全能控制台且硬件内存充足的进阶家庭用户。",
+    "Nikki抛弃了过度包装的脚本层，直接拥抱原生Mihomo配置与nftables，内存开销更低、代码结构干净。",
+    "PassWall依赖传统单节点调度模型，对Xray/sing-box多核心兼容性广、低内存路由存活率出色。"
+  ],
+  "sections": [
+    {
+      "heading": "防火墙代际切换为什么重新洗牌了路由插件",
+      "paragraphs": [
+        "在早年的OpenWrt 19/21时代，几乎所有透明代理插件都是围绕iptables与ipset这套老工具编写规则链的。然而从OpenWrt 22.03开始，官方默认全面切换至firewall4与nftables架构。不少老插件为了继续运行，不得不同时保留两套兼容逻辑，结果造成配置脚本越来越臃肿、偶发规则残留甚至升级后直接报错。",
+        "与此同时，硬件分层也越来越明显：一边是动辄4GB内存的N100软路由玩家，追求详尽的仪表盘与自动化覆写；另一边是256MB或512MB的MT7981硬路由刷机用户，只求插件轻量稳定、不改坏原厂无线与防火墙转发。不同诉求直接催生了三大方案的清晰分工。",
+        "理解这层背景后就能看明白，路由代理插件的选择本质上不是争论“谁跑分最高”，而是评估维护成本与可控性的平衡。越是底层的网络基础设施，越需要减少不必要的中间转换层与隐蔽黑盒脚本，才能保证连续几个月开机无人值守也不掉链子。"
+      ]
+    },
+    {
+      "heading": "三大OpenWrt代理方案核心特性横向对比",
+      "paragraphs": [
+        "以下表格围绕底层核心、防火墙适配、内存压力、规则生态以及界面操作风格，将OpenClash、Nikki与PassWall摆在同一张参照表里，方便你在装插件前先做减法。"
+      ],
+      "table": {
+        "caption": "OpenClash、Nikki与PassWall关键技术差异矩阵",
+        "headers": ["对比维度", "OpenClash", "Nikki", "PassWall"],
+        "rows": [
+          ["主力代理核心", "Mihomo核心", "Mihomo核心（原生对接）", "Xray / sing-box / 多核心混用"],
+          ["nftables兼容性", "已适配，但历史兼容包袱较重", "原生针对firewall4/nftables设计", "原生适配良好，版本分支清晰"],
+          ["常驻内存与脚本开销", "偏高（建议≥512MB/1GB）", "较低（精简结构，贴合小内存）", "低～中（对硬路由友好）"],
+          ["机场订阅友好度", "极高（标准Clash订阅开箱即用）", "高（直接使用原味订阅或混入）", "中高（擅长解析单节点URI列表）"],
+          ["界面与上手复杂度", "功能按钮极多，新手易迷失", "界面克制清晰，贴近桌面习惯", "模块直观，按需勾选节点分流"],
+          ["维护活跃度", "社区体量最大、更新勤快", "近年口碑上升迅速、迭代干脆", "老牌常青、稳定维护"]
+        ]
+      }
+    },
+    {
+      "heading": "OpenClash：功能最全的家庭总控面板",
+      "paragraphs": [
+        "OpenClash至今仍是中文教程数量最多的路由代理方案，从一键拉取第三方规则库、可视化编辑配置项、定时更新Geo数据到内置管理仪表盘，几乎把你能想到的功能全都塞进了一个插件里。如果你使用的是1GB以上内存的x86软路由，又喜欢在网页后台里点点鼠标就完成策略调整，它的生态便利性确实难以替代。",
+        "它的隐患同样来自“太全能”：庞大的Shell转换脚本在启动时会反复改写用户原本的配置文件，有时你在电脑上调得好好的原生订阅规则，一丢进OpenClash就因为某个隐藏的覆写开关生效而行为走样。排查故障时，经常得先弄清究竟是机场订阅问题还是插件自动改写惹的祸。",
+        "此外，OpenClash的依赖包体量不小，如果在闪存空间本就吃紧的成品路由器上安装，往往还需要先折腾扩容挂载或者精简掉其他实用组件，对纯新手而言维护边界并不算低。相比之下，把它交给存储空间充裕的x86主机更能发挥全部实力。"
+      ]
+    },
+    {
+      "heading": "Nikki：原生Mihomo玩家的清爽新选择",
+      "paragraphs": [
+        "Nikki之所以在近两年迅速聚拢了一批从OpenClash迁移过来的玩家，核心原因就在于“少即是多”。它专为新版OpenWrt的firewall4与nftables环境量身打造，不再强行用复杂的历史兼容层去扭曲你的原始订阅，而是倡导尽量保留原生Mihomo配置与混入（Mixin）覆写思路，启动速度更快，重启核心也更干脆。",
+        "因为少了臃肿的额外转换负担，Nikki在256MB至512MB内存的ARM架构硬路由上往往比OpenClash从容得多。如果你平时在桌面端本来就熟悉Mihomo内核的参数写法，切换到Nikki会有种“终于不用和插件脚本斗智斗勇”的舒畅感。唯一需要注意的，是它的早期中文入门图文略少于老牌对手，初次配置混入项时需要略微读一下官方说明。",
+        "在多设备精细管控层面，Nikki同样提供了清晰的局域网访问控制开关、透明代理协议选择以及原生面板入口。一旦把混入配置文件理顺，后续更换机场订阅几乎只需替换一条地址并重启，整体体验贴近桌面软件般利落。此外，由于不依赖臃肿的附加转换包，升级系统固件或排查防火墙规则表时也更容易直接用标准命令行定位到每一条nftables链的实际流向。"
+      ]
+    },
+    {
+      "heading": "PassWall定位与三选一决策建议",
+      "paragraphs": [
+        "PassWall代表的则是完全不同的调度哲学：它并不执着于完整保留一份庞大的Clash YAML规则体系，而是擅长把各个节点的连接串拆出来，由插件界面自己管理主备节点、负载均衡、国内外名单与Xray或sing-box转发核心。对于只买了单节点自建服务、或者喜欢把多家零散节点拼成故障转移组的老玩家来说，PassWall依然轻快顺手、稳定性久经考验。",
+        "特别是面对只提供独立VLESS或Shadowsocks链接的小众服务，或者想把家里原本闲置的两条自建线路与一条机场节点拼在一起做容灾切换时，PassWall的模块化解耦设计反而比整体订阅制插件更加灵活直观。",
+        "在实际动手前，可以直接照着下面三条经验做最终取舍："
+      ],
+      "bullets": [
+        "内存充裕（≥1GB）的x86软路由、希望新手图文资料一搜一大把：优先选OpenClash。",
+        "运行新版OpenWrt 23/24固件、偏好原生Mihomo规则且追求干净低开销：强烈建议尝试Nikki。",
+        "256MB～512MB硬路由刷机、或手里以单节点URI及自建Xray/sing-box节点为主：优先看PassWall。",
+        "切记：同一台OpenWrt路由器里不要同时启用两个透明代理插件，否则防火墙链与53端口重定向必然打架。"
+      ],
+      "callout": {
+        "tone": "info",
+        "title": "升级插件前的底层依赖自检",
+        "body": "无论安装哪一款，先在OpenWrt“系统→软件包”确认当前固件使用的是firewall4（nftables）还是老式firewall3（iptables）。Nikki要求新式nftables底座，切忌往老旧固件上强行离线安装。"
+      }
+    }
+  ],
+  "liveTableMode": null,
+  "faqs": [
+    {
+      "id": "art-069-faq-01",
+      "question": "老用户从OpenClash迁移到Nikki，最大的体感变化是什么？",
+      "answer": "最直观的感受是配置更透明、启动更快且内存占用明显下降。Nikki不会用冗长的后台脚本反复擅自改写你的原订阅内容，配合firewall4和nftables时防火墙规则链也更干净，重启或切换节点时很少拖泥带水。"
+    },
+    {
+      "id": "art-069-faq-02",
+      "question": "Nikki是不是就是以前常听到的MihomoTProxy？",
+      "answer": "是的，Nikki是该开源项目后续演进并广泛使用的新名称，核心设计理念与架构目标始终保持一致：面向新版OpenWrt系统原生集成Mihomo透明代理核心，强调直接兼容nftables防火墙框架与轻量高效的混入覆写管理方式。"
+    },
+    {
+      "id": "art-069-faq-03",
+      "question": "256MB内存的硬路由刷了OpenWrt，装哪个代理插件最不容易死机？",
+      "answer": "优先推荐PassWall或精简规则后的Nikki。OpenClash虽然也能勉强装进去，但脚本与附加依赖较多，订阅更新或高并发下很容易触及内存上限；而前两者常驻负担轻，配合简洁规则集稳健度更高。"
+    },
+    {
+      "id": "art-069-faq-04",
+      "question": "机场只给了一条标准Clash订阅链接，PassWall能直接用吗？",
+      "answer": "PassWall虽然支持订阅解析并能提取节点列表，但对于依赖复杂策略组和机场内置精细规则的Clash订阅，OpenClash和Nikki的还原度明显更高。如果主力全靠机场订阅，选Mihomo系插件省心很多。"
+    },
+    {
+      "id": "art-069-faq-05",
+      "question": "能不能在OpenWrt上同时装好OpenClash和Nikki随时切换对比？",
+      "answer": "可以分别安装做测试，但绝不能让两个插件同时处于“启用”状态。二者都会抢占透明代理端口、改动dnsmasq转发并写入防火墙劫持规则，同时开启必然导致断流。切换测试前务必彻底停止并禁用前一个插件。"
+    },
+    {
+      "id": "art-069-faq-06",
+      "question": "PassWall和OpenClash哪一个对自建Xray/Reality单节点更友好？",
+      "answer": "PassWall对单节点管理更为直接，只需把节点链接贴进列表即可立刻勾选启用并分配规则；而OpenClash和Nikki通常需要把单节点封装进完整配置文件中才能调度。因此自建玩家往往偏爱PassWall。"
+    },
+    {
+      "id": "art-069-faq-07",
+      "question": "老式OpenWrt 21.02固件能不能安装新版Nikki？",
+      "answer": "通常不能。Nikki的设计前提是依托新版OpenWrt内置的firewall4与nftables环境，老式基于iptables的固件缺少必要依赖组件。若想体验Nikki，建议先将软路由升级至OpenWrt 23.05或更新的稳定分支。"
+    },
+    {
+      "id": "art-069-faq-08",
+      "question": "同样跑千兆宽带，OpenClash、Nikki和PassWall的极限测速差距大吗？",
+      "answer": "在CPU算力充足的x86设备上，OpenClash与Nikki底层都跑同一个Mihomo内核，极限吞吐几乎处于同一水平；在弱性能ARM路由上，nftables路径更精简且脚本负担更小的Nikki有时能略微降低CPU占用。"
+    },
+    {
+      "id": "art-069-faq-09",
+      "question": "为什么有的OpenWrt整合包默认内置OpenClash而不是另外两个？",
+      "answer": "主要因为OpenClash的历史积淀最长、知名度最高，大多数下载第三方固件的普通用户最熟悉它的界面和网上教程。实际上如今不少精简编译的开源固件已经开始默认转向体积更轻的Nikki或PassWall。"
+    },
+    {
+      "id": "art-069-faq-10",
+      "question": "如果家里需要针对不同游戏机或IPTV做分设备代理，哪个插件操作顺手？",
+      "answer": "三款插件都提供了基于局域网源IP或MAC地址的访问控制列表，可以轻松指定某台设备强制直连或走特定代理。其中OpenClash与PassWall的网页界面选项更直观，Nikki则可通过简洁的访问控制规则快速生效。"
+    }
+  ]
+}

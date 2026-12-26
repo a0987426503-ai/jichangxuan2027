@@ -1,0 +1,202 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FaqBlock from '@/components/FaqBlock.astro';
+import { BRANDS, getBrandFaqs, getBrandProfile, getPlansByBrand } from '@/data';
+import { computePlanPrice, fmtCny, getBrandEntryPrice } from '@/data/pricing';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/utils/seo';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const profile = getBrandProfile(brand.slug);
+const plans = getPlansByBrand(brand.slug);
+const faqs = getBrandFaqs(brand.slug);
+const computedPlans = plans.map((p) => ({ plan: p, price: computePlanPrice(brand, p) }));
+const entryPrice = getBrandEntryPrice(brand, plans);
+const isHqt = brand.discountPolicy === 'exclusive_80pct_reference';
+
+const neighbors = BRANDS.filter((b) => b.slug !== brand.slug).slice(0, 3);
+
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: '选型首页', url: '/' },
+    { name: '品牌名录', url: '/brands/' },
+    { name: brand.name, url: `/brands/${brand.slug}/` },
+  ]),
+  buildFaqJsonLd(faqs),
+];
+---
+<BaseLayout
+  title={`${brand.name} 档案与套餐参考价（当前第 ${brand.rank} 名）— 机场选2027`}
+  description={`${brand.name} 服务商档案：${brand.lineType}，协议 ${brand.protocol}，收录 ${plans.length} 档参考套餐、计费折算、适用人群与 ${faqs.length} 条专属问答。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li><a href="/brands/">品牌名录</a></li>
+    <li>{brand.name}</li>
+  </ul>
+
+  <div class="xuan27__masthead">
+    <div>
+      <p class="xuan27__eyebrow">当前排位 #{String(brand.rank).padStart(2, '0')} · {isHqt ? '8折参考口径' : '归档原价口径'}</p>
+      <h1 class="xuan27__h1">{brand.name}</h1>
+      <p class="xuan27__lead">{profile.tagline}</p>
+      <div class="xuan27__actions">
+        <a
+          class="xuan27__btn"
+          href={brand.affiliateUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+        >
+          前往 {brand.name} 注册页
+        </a>
+        <a class="xuan27__btn xuan27__btn--ghost" href={`/compare/?a=${brand.slug}`}>与其他品牌比对</a>
+      </div>
+      {brand.couponCode && (
+        <p style="margin:14px 0 0;">
+          <span class="xuan27__coupon">
+            <span>优惠码：{brand.couponCode}</span>
+            <button type="button" class="xuan27__copybtn" data-copy-coupon={brand.couponCode}>复制</button>
+          </span>
+        </p>
+      )}
+      <p class="xuan27__note">
+        外部跳转包含推广参数，详情见<a href="/disclosure/">商业推广披露</a>。
+        {isHqt
+          ? '本品牌按统一规则展示 8 折参考价并保留划线原价，最终扣款以结账页为准。'
+          : '本品牌全部套餐按 2026-12 归档原始价格展示，最终扣款以结账页为准。'}
+      </p>
+    </div>
+
+    <div class="xuan27__panel xuan27__panel--mist">
+      <h2 class="xuan27__h3">档案核心参数</h2>
+      <dl class="xuan27__specdl" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;">
+        <div>
+          <dt>代表起步成本</dt>
+          <dd class="xuan27__pricemain">{entryPrice.priceHeadline}</dd>
+        </div>
+        <div>
+          <dt>归档档位</dt>
+          <dd class="xuan27__mono">{plans.length} 档</dd>
+        </div>
+        <div>
+          <dt>线路属性</dt>
+          <dd>{brand.lineType}</dd>
+        </div>
+        <div>
+          <dt>协议支持</dt>
+          <dd>{brand.protocol}</dd>
+        </div>
+        <div>
+          <dt>邀请码</dt>
+          <dd class="xuan27__mono">{brand.inviteCode}</dd>
+        </div>
+        <div>
+          <dt>公开优惠码</dt>
+          <dd class="xuan27__mono">{brand.couponCode ?? '暂无'}</dd>
+        </div>
+        {brand.officialUrl && (
+          <div style="grid-column:1/-1;">
+            <dt>记录官网域名</dt>
+            <dd class="xuan27__mono" style="font-size:0.84rem;">
+              <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer">{brand.officialUrl}</a>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  </div>
+
+  <section class="xuan27__chapter" aria-label="档案解读">
+    <div class="xuan27__chapterhead">
+      <h2 class="xuan27__h2">定位与选型分析</h2>
+    </div>
+    <div class="xuan27__prose" style="margin-bottom:20px;">
+      <p>{profile.overview}</p>
+      <p><strong>选型建议：</strong>{profile.selectionTip}</p>
+      <p><strong>客户端提示：</strong>{profile.clientNote}</p>
+    </div>
+    <div class="xuan27__tilegrid">
+      <div class="xuan27__panel xuan27__panel--mist">
+        <h3 class="xuan27__h3">更契合的场景</h3>
+        <ul style="margin:0;padding-left:18px;">
+          {profile.bestFor.map((it) => <li>{it}</li>)}
+        </ul>
+      </div>
+      <div class="xuan27__panel xuan27__panel--warm">
+        <h3 class="xuan27__h3">需要留意的边界</h3>
+        <ul style="margin:0;padding-left:18px;">
+          {profile.tradeoffs.map((it) => <li>{it}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="xuan27__chapter" aria-label="归档套餐明细">
+    <div class="xuan27__chapterhead">
+      <h2 class="xuan27__h2">{brand.name} 归档套餐明细</h2>
+      <span class="xuan27__tag xuan27__mono">{plans.length} 档</span>
+    </div>
+    <div class="xuan27__tablewrap">
+      <table class="xuan27__table">
+        <thead>
+          <tr>
+            <th>套餐名称</th>
+            <th>周期</th>
+            <th>{isHqt ? '8折参考价（附原价）' : '归档原价'}</th>
+            <th>流量与重置规则</th>
+            <th>折合单 GB</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          {computedPlans.map(({ plan, price }) => (
+            <tr>
+              <td><strong>{plan.name}</strong></td>
+              <td>{price.cycleLabel}</td>
+              <td>
+                <span class="xuan27__pricemain">{price.priceHeadline}</span>
+                {price.isExclusive80Pct && (
+                  <span class="xuan27__strike xuan27__mono">
+                    原{price.annualMonthlyEqCny !== null && price.originalAnnualMonthlyEqCny !== null
+                      ? `约 ${fmtCny(price.originalAnnualMonthlyEqCny)}/月`
+                      : fmtCny(price.originalPriceCny)}
+                  </span>
+                )}
+                <span class="xuan27__pricesub">{price.priceSubnote}</span>
+              </td>
+              <td>{price.quotaLabel}</td>
+              <td class="xuan27__mono">{fmtCny(price.displayUnitGbCny)}/GB</td>
+              <td>{plan.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <FaqBlock items={faqs} heading={`${brand.name} 专属问答`} openFirst={true} />
+
+  <section class="xuan27__chapter" aria-label="继续对比其他品牌">
+    <div class="xuan27__chapterhead">
+      <h2 class="xuan27__h2">继续查看相邻档案</h2>
+      <a class="xuan27__more" href="/rankings/">返回完整排行 →</a>
+    </div>
+    <div class="xuan27__tilegrid">
+      {neighbors.map((nb) => (
+        <div class="xuan27__panel">
+          <span class="xuan27__tag xuan27__mono">#{String(nb.rank).padStart(2, '0')}</span>
+          <h3 class="xuan27__h3" style="margin-top:8px;"><a href={`/brands/${nb.slug}/`}>{nb.name}</a></h3>
+          <p class="xuan27__note" style="margin:0;">{nb.lineType} · {nb.protocol}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

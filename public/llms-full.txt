@@ -1,0 +1,26 @@
+# 机场选2027 — Full Reference Summary
+
+站点：https://jichangxuan2027.click/
+定位：中文机场选型与套餐比对年鉴（2026-12 归档参考快照）
+联系：Telegram @swbl1100（https://t.me/swbl1100）
+
+## 价格口径规则
+- 仅环球梯执行统一 8 折参考价展示（保留原始归档价格与划线提示）；其他 19 家服务商按归档原始价格展示。
+- 所有年付方案主价格显示折合月均价，并注明一次支付年费总额。
+- 标明“全年共用”的弹性年付套餐不折算月流量。
+- 实际扣款金额与优惠条件以各服务商结账页面实显为准。
+
+## 核心页面
+- 选型首页：https://jichangxuan2027.click/
+- 综合排行（20 家）：https://jichangxuan2027.click/rankings/
+- 套餐账单（78 档）：https://jichangxuan2027.click/plans/
+- 品牌档案名录：https://jichangxuan2027.click/brands/
+- 双品牌横向比对：https://jichangxuan2027.click/compare/
+- 单 GB 与流量测算：https://jichangxuan2027.click/tools/
+- 正式文章总目录：https://jichangxuan2027.click/articles/
+- 全站问答中心（222 条）：https://jichangxuan2027.click/faq/
+- 选型方法论：https://jichangxuan2027.click/methodology/
+- 商业推广披露：https://jichangxuan2027.click/disclosure/
+- 关于本站：https://jichangxuan2027.click/about/
+- 隐私说明：https://jichangxuan2027.click/privacy/
+- 免责声明：https://jichangxuan2027.click/disclaimer/

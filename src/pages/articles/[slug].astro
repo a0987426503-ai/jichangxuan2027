@@ -1,0 +1,323 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getBrandBySlug, getPlansByBrand } from '@/data';
+import { PUBLISHED_ARTICLES, TOPIC_LABELS, type PublishedArticle } from '@/data/articles';
+import { computePlanPrice, fmtCny } from '@/data/pricing';
+import { absUrl, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/utils/seo';
+
+export function getStaticPaths() {
+  return PUBLISHED_ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: PublishedArticle;
+}
+
+const { article } = Astro.props;
+const topicLabel = TOPIC_LABELS[article.topic] ?? '选购指南';
+
+const relatedBrandObjs = article.relatedBrands
+  .map((s) => getBrandBySlug(s))
+  .filter((b): b is NonNullable<typeof b> => Boolean(b));
+
+const relatedArticleObjs = article.relatedSlugs
+  .map((s) => PUBLISHED_ARTICLES.find((a) => a.slug === s))
+  .filter((a): a is PublishedArticle => Boolean(a));
+
+// Live SSOT-derived comparison tables (zero hardcoded stale prices!)
+const hqtBrand = article.liveTableMode === 'huanqiuti_plans' ? getBrandBySlug('huanqiuti') : undefined;
+const hqtComputedPlans = hqtBrand
+  ? getPlansByBrand('huanqiuti').map((p) => ({ plan: p, price: computePlanPrice(hqtBrand, p) }))
+  : [];
+
+const annual96Slugs = ['huanqiuti', 'dalaoyun', 'yunjixiexian', 'shenxingjiasu', 'liulianyun', 'shandianshu'];
+const annual96Rows = article.liveTableMode === 'annual_96_six_brands'
+  ? annual96Slugs
+      .map((s) => {
+        const b = getBrandBySlug(s);
+        if (!b) return null;
+        const ps = getPlansByBrand(s);
+        const ann = ps.find((p) => p.billingCycle === 'annual' && p.originalPriceCny === 96);
+        if (!ann) return null;
+        const computed = computePlanPrice(b, ann);
+        const monthlyCount = ps.filter((p) => p.billingCycle === 'monthly').length;
+        const onetimeCount = ps.filter((p) => p.billingCycle === 'onetime').length;
+        return { brand: b, plan: ann, computed, monthlyCount, onetimeCount };
+      })
+      .filter((x): x is NonNullable<typeof x> => Boolean(x))
+  : [];
+
+const canonicalPath = `/articles/${article.slug}/`;
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  inLanguage: 'zh-CN',
+  datePublished: article.publishedAt,
+  dateModified: article.updatedAt,
+  mainEntityOfPage: absUrl(canonicalPath),
+  author: { '@type': 'Organization', name: '机场选2027', url: absUrl('/') },
+  publisher: { '@type': 'Organization', name: '机场选2027', logo: { '@type': 'ImageObject', url: absUrl('/images/logo-mark.svg') } },
+  keywords: article.primaryKeyword,
+};
+
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: '选型首页', url: '/' },
+    { name: '文章目录', url: '/articles/' },
+    { name: article.title, url: canonicalPath },
+  ]),
+  articleJsonLd,
+  buildFaqJsonLd(article.faqs.map((f) => ({ question: f.question, answer: f.answer }))),
+];
+---
+<BaseLayout
+  title={`${article.title} — 机场选2027`}
+  description={article.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li><a href="/articles/">文章目录</a></li>
+    <li>{topicLabel}</li>
+  </ul>
+
+  <article>
+    <header class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+      <div>
+        <p class="xuan27__eyebrow">{topicLabel}</p>
+        <h1 class="xuan27__h1">{article.title}</h1>
+        <p class="xuan27__lead" style="max-width:68ch;">{article.lead}</p>
+        <p class="xuan27__note" style="margin:0;">
+          发布于 <time datetime={article.publishedAt}>{article.publishedAt}</time>
+          · 修订于 <time datetime={article.updatedAt}>{article.updatedAt}</time>
+          · 约 <data value={String(article.readingMinutes)}>{article.readingMinutes}</data> 分钟阅读
+          · 核心词：<span class="xuan27__mono">{article.primaryKeyword}</span>
+        </p>
+      </div>
+    </header>
+
+    <aside class="xuan27__panel xuan27__panel--mist" style="margin:0 0 36px;" aria-label="核心结论速览">
+      <h2 class="xuan27__h3">阅读前先掌握的核心要点</h2>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+        {article.keyTakeaways.map((kt) => (
+          <li>{kt}</li>
+        ))}
+      </ul>
+    </aside>
+
+    {article.sections.map((sec, idx) => (
+      <section class="xuan27__chapter" id={`sec-${idx + 1}`}>
+        <div class="xuan27__chapterhead">
+          <h2 class="xuan27__h2">{sec.heading}</h2>
+        </div>
+        <div class="xuan27__prose">
+          {sec.paragraphs.map((p) => (
+            <p style="margin:0 0 14px;">{p}</p>
+          ))}
+          {sec.bullets && sec.bullets.length > 0 && (
+            <ul style="margin:0 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {sec.table && (
+          <div class="xuan27__tablewrap" style="margin:14px 0 16px;">
+            <table class="xuan27__table">
+              {sec.table.caption && (
+                <caption style="text-align:left;padding:10px 14px;font-size:0.86rem;color:var(--xuan-ink-soft);border-bottom:1px solid var(--xuan-rule);">
+                  {sec.table.caption}
+                </caption>
+              )}
+              <thead>
+                <tr>
+                  {sec.table.headers.map((h) => (
+                    <th scope="col">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sec.table.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, ci) => (
+                      ci === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {sec.callout && (
+          <blockquote class="xuan27__panel xuan27__panel--warm" style="margin:14px 0 0;">
+            {typeof sec.callout === 'string' ? (
+              sec.callout
+            ) : (
+              <>
+                <strong>{sec.callout.title}：</strong>{sec.callout.body}
+              </>
+            )}
+          </blockquote>
+        )}
+      </section>
+    ))}
+
+    {article.liveTableMode === 'huanqiuti_plans' && hqtBrand && (
+      <section class="xuan27__chapter" id="live-hqt-plans" aria-label="环球梯归档套餐实时数据表">
+        <div class="xuan27__chapterhead">
+          <h2 class="xuan27__h2">环球梯 10 档归档参考套餐核对表</h2>
+          <a class="xuan27__more" href="/brands/huanqiuti/">查看品牌完整档案 →</a>
+        </div>
+        <div class="xuan27__tablewrap">
+          <table class="xuan27__table">
+            <caption style="text-align:left;padding:10px 14px;font-size:0.86rem;color:var(--xuan-ink-soft);border-bottom:1px solid var(--xuan-rule);">
+              数据读取自本站 2026-12 归档快照；环球梯适用 8 折参考口径，实际费用以服务商结算页为准。
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">套餐名</th>
+                <th scope="col">周期</th>
+                <th scope="col">配额说明</th>
+                <th scope="col">主读数（8折参考）</th>
+                <th scope="col">原价对照</th>
+                <th scope="col">参考单GB</th>
+              </tr>
+            </thead>
+            <tbody>
+              {hqtComputedPlans.map(({ plan, price }) => (
+                <tr>
+                  <th scope="row">{plan.name}</th>
+                  <td>{price.cycleLabel}</td>
+                  <td>{price.quotaLabel}</td>
+                  <td>
+                    <strong class="xuan27__pricemain">{price.priceHeadline}</strong>
+                    <br /><small class="xuan27__pricesub">{price.priceSubnote}</small>
+                  </td>
+                  <td class="xuan27__mono">{fmtCny(price.originalPriceCny)}</td>
+                  <td class="xuan27__mono">{fmtCny(price.displayUnitGbCny)}/GB</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {article.liveTableMode === 'annual_96_six_brands' && annual96Rows.length > 0 && (
+      <section class="xuan27__chapter" id="live-annual96" aria-label="六家年付96元档横向对照表">
+        <div class="xuan27__chapterhead">
+          <h2 class="xuan27__h2">六家年付 96 元档（60GB/月）实时对照表</h2>
+          <a class="xuan27__more" href="/plans/?cycle=annual">筛选全部年付方案 →</a>
+        </div>
+        <div class="xuan27__tablewrap">
+          <table class="xuan27__table">
+            <caption style="text-align:left;padding:10px 14px;font-size:0.86rem;color:var(--xuan-ink-soft);border-bottom:1px solid var(--xuan-rule);">
+              仅环球梯采用 8 折参考口径，其余 5 家均按真实正常原价呈现；所有年付方案均按一次支付总额核对。
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">位次 / 品牌</th>
+                <th scope="col">套餐名称</th>
+                <th scope="col">线路 / 协议</th>
+                <th scope="col">参考月均 / 总价</th>
+                <th scope="col">优惠码</th>
+                <th scope="col">月付 / 买断档数</th>
+              </tr>
+            </thead>
+            <tbody>
+              {annual96Rows.map(({ brand, plan, computed, monthlyCount, onetimeCount }) => (
+                <tr style={brand.rank === 1 ? 'background:var(--xuan-berry-soft);' : undefined}>
+                  <th scope="row">
+                    <span class="xuan27__mono">#{String(brand.rank).padStart(2, '0')}</span>{' '}
+                    <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+                  </th>
+                  <td>{plan.name}</td>
+                  <td>{brand.lineType}<br /><small class="xuan27__mono">{brand.protocol}</small></td>
+                  <td>
+                    <strong class="xuan27__pricemain">{computed.priceHeadline}</strong>
+                    {computed.isExclusive80Pct && (
+                      <s class="xuan27__strike xuan27__mono">原约 {fmtCny(computed.originalAnnualMonthlyEqCny ?? 8)}/月</s>
+                    )}
+                    <br /><small class="xuan27__pricesub">{computed.priceSubnote}</small>
+                  </td>
+                  <td class="xuan27__mono">{brand.couponCode ?? '无公开代码'}</td>
+                  <td class="xuan27__mono">{monthlyCount} 月付 / {onetimeCount} 买断</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {relatedBrandObjs.length > 0 && (
+      <section class="xuan27__chapter" aria-label="本文关联服务商档案">
+        <div class="xuan27__chapterhead">
+          <h2 class="xuan27__h2">关联服务商档案直达</h2>
+          <a class="xuan27__more" href="/brands/">全部 20 家档案 →</a>
+        </div>
+        <div class="xuan27__tilegrid">
+          {relatedBrandObjs.map((b) => (
+            <div class="xuan27__panel">
+              <span class="xuan27__tag xuan27__mono">#{String(b.rank).padStart(2, '0')}</span>
+              <h3 class="xuan27__h3" style="margin-top:8px;">
+                <a href={`/brands/${b.slug}/`}>{b.name}</a>
+              </h3>
+              <p class="xuan27__note" style="margin:0;">{b.lineType} · <span class="xuan27__mono">{b.protocol}</span></p>
+              {b.couponCode && (
+                <p class="xuan27__note" style="margin:6px 0 0;">优惠码：<span class="xuan27__mono">{b.couponCode}</span></p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="xuan27__chapter" id="article-faq" aria-label="本文常见问题">
+      <div class="xuan27__chapterhead">
+        <h2 class="xuan27__h2">本文常见问题</h2>
+        <data value={String(article.faqs.length)} class="xuan27__tag xuan27__mono">{article.faqs.length} 条问答</data>
+      </div>
+      <div class="xuan27__faqlist">
+        {article.faqs.map((item, idx) => (
+          <details class="xuan27__faqitem" open={idx === 0}>
+            <summary>{item.question}</summary>
+            <p class="xuan27__faqanswer" style="margin:0;">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {relatedArticleObjs.length > 0 && (
+      <section class="xuan27__chapter" aria-label="延伸阅读">
+        <div class="xuan27__chapterhead">
+          <h2 class="xuan27__h2">延伸阅读</h2>
+          <a class="xuan27__more" href="/articles/">返回文章目录 →</a>
+        </div>
+        <div class="xuan27__tilegrid">
+          {relatedArticleObjs.map((ra) => (
+            <div class="xuan27__panel">
+              <span class="xuan27__tag">{TOPIC_LABELS[ra.topic] ?? '选购指南'}</span>
+              <h3 class="xuan27__h3" style="margin-top:8px;">
+                <a href={`/articles/${ra.slug}/`}>{ra.title}</a>
+              </h3>
+              <p class="xuan27__note" style="margin:0;">{ra.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <p class="xuan27__note" style="border-top:1px solid var(--xuan-rule);padding-top:16px;">
+      本文仅作选型方法与归档参数说明，不构成服务商官方承诺。部分站内服务商外链包含推广参数，详情见<a href="/disclosure/">商业推广披露</a>。
+    </p>
+  </article>
+</BaseLayout>

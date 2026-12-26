@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "registeredBeforeDetection": true,
+  "project": "jichangxuan2027.click",
+  "categories": {
+    "standard_independent": { "maxStrictPct": 10, "routes": ["/", "/tools/", "/articles/", "/faq/", "/methodology/", "/about/", "/disclosure/", "/privacy/", "/disclaimer/"] },
+    "ranking_and_pricing_index": { "maxStrictPct": 15, "routes": ["/rankings/", "/plans/", "/brands/", "/compare/"] },
+    "core_20_brand_profile": { "maxStrictPct": 20, "routePattern": "/brands/<slug>/" }
+  }
+}

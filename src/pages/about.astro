@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_INFO } from '@/data/navigation';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '关于本站', url: '/about/' },
+]);
+---
+<BaseLayout
+  title="关于机场选2027 — 年鉴定位与编辑原则"
+  description="介绍机场选2027 的创办思路、档案整理规范、跨周期价格标尺与勘误联络入口 @swbl1100。"
+  canonicalPath="/about/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>关于本站</li>
+  </ul>
+
+  <div class="xuan27__prose">
+    <h1 class="xuan27__h1">关于机场选2027</h1>
+    <p>在挑选跨境网络服务时，最容易令人困惑的往往不是缺少选项，而是各家计费写法五花八门：有的用年付总价标示低价，有的把整年共用池写成貌似每月都有额度的表述，还有的在条款细微处暗藏限制。机场选2027 正是为了把这些账面信息重新放回同一把尺规上而设计的静态参考年鉴。</p>
+
+    <h2 class="xuan27__h2" style="margin-top:24px;">我们具体整理了什么</h2>
+    <ul>
+      <li><strong>20 份独立服务商档案：</strong>梳理每家品牌公开归档的线路类别、支持协议、周期组合、适用场景与需要注意的选购边界，不以夸大宣传替代事实描述。</li>
+      <li><strong>78 档跨周期参考资费：</strong>将月付、按月刷新的年付、整年共用总量池及一次性买断包分门别类，统一展示月均折算读数与真实一次支付总额。</li>
+      <li><strong>222 条针对性常见问答：</strong>围绕周期误区、流量估算、客户端兼容、优惠门槛及风险分散策略逐条拆解，方便下单前快速查疑。</li>
+    </ul>
+
+    <h2 class="xuan27__h2" style="margin-top:24px;">我们坚持不做的事</h2>
+    <p>本站不编造未经环境留证的晚高峰跑分、节点数量或绝对稳定的承诺，不在页面弹窗里制造紧迫感，也不替代任何服务商受理售后纠纷。所有资料仅作理性决策时的横向参照。</p>
+
+    <h2 class="xuan27__h2" style="margin-top:24px;">勘误与联络渠道</h2>
+    <p>跨境服务商套餐调整频繁。若您注意到档案与官网最新界面存在出入，或有合作沟通需要，欢迎发送消息至编辑联络账号：</p>
+    <p>
+      <a class="xuan27__btn xuan27__btn--ghost" href={SITE_INFO.telegramUrl} target="_blank" rel="noopener noreferrer">
+        Telegram：{SITE_INFO.telegramHandle}
+      </a>
+    </p>
+    <p class="xuan27__note">提示：此账号仅接待站点勘误与合作交流，并非任何机场服务商的官方工单入口。</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import type { ComputedPrice } from '@/data/pricing';
+import { fmtCny } from '@/data/pricing';
+
+interface Props {
+  price: ComputedPrice;
+}
+
+const { price } = Astro.props;
+---
+<div class="xuan27__pricebox">
+  <span class="xuan27__pricemain">{price.priceHeadline}</span>
+  {price.isExclusive80Pct && (
+    <span class="xuan27__strike xuan27__mono">
+      原{price.annualMonthlyEqCny !== null && price.originalAnnualMonthlyEqCny !== null
+        ? `约 ${fmtCny(price.originalAnnualMonthlyEqCny)}/月`
+        : fmtCny(price.originalPriceCny)}
+    </span>
+  )}
+  <span class="xuan27__pricesub">{price.priceSubnote} · {price.quotaLabel}</span>
+</div>

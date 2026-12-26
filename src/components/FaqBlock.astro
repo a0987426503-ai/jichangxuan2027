@@ -1,0 +1,25 @@
+---
+import type { FaqItem } from '@/data/schema';
+
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+  openFirst?: boolean;
+}
+
+const { items, heading = '常见问题解答', openFirst = true } = Astro.props;
+---
+<section class="xuan27__chapter" aria-label={heading}>
+  <div class="xuan27__chapterhead">
+    <h2 class="xuan27__h2">{heading}</h2>
+    <span class="xuan27__tag xuan27__mono">{items.length} 条问答</span>
+  </div>
+  <div class="xuan27__faqlist">
+    {items.map((item, idx) => (
+      <details class="xuan27__faqitem" open={openFirst && idx === 0}>
+        <summary>{item.question}</summary>
+        <div class="xuan27__faqanswer">{item.answer}</div>
+      </details>
+    ))}
+  </div>
+</section>

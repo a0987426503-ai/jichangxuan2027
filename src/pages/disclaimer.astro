@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '免责声明', url: '/disclaimer/' },
+]);
+---
+<BaseLayout
+  title="免责声明 — 机场选2027"
+  description="阅读机场选2027 的信息时效边界、第三方服务风险提示与合规使用声明。"
+  canonicalPath="/disclaimer/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>免责声明</li>
+  </ul>
+
+  <div class="xuan27__prose">
+    <h1 class="xuan27__h1">免责声明</h1>
+    <p>本站展示的全部品牌资料、套餐价格、流量规则与优惠码均为参考归档信息，仅用于辅助用户进行横向比较。第三方服务商可能随时变更套餐内容、路由策略或运营状态，本站不保证外部页面与本站归档信息保持实时一致。</p>
+    <p>请读者结合所在地法律法规及目标平台服务条款合规使用网络工具，并审慎评估任何预付费服务风险。因使用第三方服务产生的费用、争议或损失，需由相关方与对应服务商自行处理。</p>
+  </div>
+</BaseLayout>

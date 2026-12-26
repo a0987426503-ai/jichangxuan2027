@@ -1,0 +1,183 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, getPlansByBrand } from '@/data';
+import { fmtCny, getBrandEntryPrice, getBrandLowestAnnualPlan, getBrandLowestMonthlyPlan } from '@/data/pricing';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const dataset = BRANDS.map((b) => {
+  const bPlans = getPlansByBrand(b.slug);
+  const entry = getBrandEntryPrice(b, bPlans);
+  const lowM = getBrandLowestMonthlyPlan(b, bPlans);
+  const lowA = getBrandLowestAnnualPlan(b, bPlans);
+  return {
+    slug: b.slug,
+    name: b.name,
+    rank: b.rank,
+    lineType: b.lineType,
+    protocol: b.protocol,
+    couponCode: b.couponCode ?? '无公开优惠码',
+    planCount: bPlans.length,
+    isExclusive80Pct: b.discountPolicy === 'exclusive_80pct_reference',
+    entryHeadline: entry.priceHeadline + (entry.isExclusive80Pct ? '（8折参考）' : ''),
+    entrySub: entry.priceSubnote,
+    lowMonthly: lowM ? `${lowM.priceHeadline}（${lowM.quotaLabel}）` : '当前无月付档',
+    lowAnnual: lowA ? `${lowA.priceHeadline} · ${lowA.priceSubnote}（${lowA.quotaLabel}）` : '当前无年付档',
+    unitBest: `${fmtCny(Math.min(...bPlans.map((p) => {
+      const base = b.discountPolicy === 'exclusive_80pct_reference' ? p.originalPriceCny * 0.8 : p.originalPriceCny;
+      const tot = p.quotaPeriod === 'monthly_reset' && p.billingCycle === 'annual' ? p.trafficGb * 12 : p.trafficGb;
+      return base / tot;
+    })))}/GB`,
+    profileUrl: `/brands/${b.slug}/`,
+  };
+});
+
+const defaultRows = dataset.slice(0, 3);
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '双品牌横向比对', url: '/compare/' },
+]);
+---
+<BaseLayout
+  title="双品牌机场横向比对工具 — 机场选2027"
+  description="任选两家机场服务商，在同一维度逐项比对排位、线路属性、支持协议、最低月付、年付月均折算、优惠码与归档档位数。"
+  canonicalPath="/compare/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>双品牌横向比对</li>
+  </ul>
+
+  <div class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+    <div>
+      <p class="xuan27__eyebrow">横向比对工具</p>
+      <h1 class="xuan27__h1">双品牌机场参数与资费横向比对</h1>
+      <p class="xuan27__lead">从 20 家档案中任选两家，快速核对计费周期、最低月均成本、线路属性与优惠码差异。</p>
+    </div>
+  </div>
+
+  <section class="xuan27__chapter" aria-label="交互选择器">
+    <div class="xuan27__filters">
+      <div class="xuan27__field">
+        <label for="cmpA">左侧服务商</label>
+        <select class="xuan27__select" id="cmpA">
+          {dataset.map((d, i) => <option value={d.slug} selected={i === 0}>#{d.rank} {d.name}</option>)}
+        </select>
+      </div>
+      <div class="xuan27__field">
+        <label for="cmpB">右侧服务商</label>
+        <select class="xuan27__select" id="cmpB">
+          {dataset.map((d, i) => <option value={d.slug} selected={i === 1}>#{d.rank} {d.name}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <div class="xuan27__tablewrap">
+      <table class="xuan27__table" id="cmpTable">
+        <thead>
+          <tr>
+            <th>比对维度</th>
+            <th id="cmpHeadA">{dataset[0].name}</th>
+            <th id="cmpHeadB">{dataset[1].name}</th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="xuan27__chapter" aria-label="前三位参考对照表">
+    <div class="xuan27__chapterhead">
+      <h2 class="xuan27__h2">前 3 名静态速览对照</h2>
+      <a class="xuan27__more" href="/rankings/">查看全部 20 家 →</a>
+    </div>
+    <div class="xuan27__tablewrap">
+      <table class="xuan27__table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            {defaultRows.map((d) => <th>#{d.rank} {d.name}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>线路属性</th>{defaultRows.map((d) => <td>{d.lineType}</td>)}</tr>
+          <tr><th>协议支持</th>{defaultRows.map((d) => <td>{d.protocol}</td>)}</tr>
+          <tr><th>起步参考</th>{defaultRows.map((d) => <td class="xuan27__mono">{d.entryHeadline}</td>)}</tr>
+          <tr><th>最低月付</th>{defaultRows.map((d) => <td>{d.lowMonthly}</td>)}</tr>
+          <tr><th>最低年付</th>{defaultRows.map((d) => <td>{d.lowAnnual}</td>)}</tr>
+          <tr><th>归档优惠码</th>{defaultRows.map((d) => <td class="xuan27__mono">{d.couponCode}</td>)}</tr>
+          <tr><th>查看档案</th>{defaultRows.map((d) => <td><a href={d.profileUrl}>详情页</a></td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="xuan27__chapter" aria-label="双品牌比对阅读指南">
+    <div class="xuan27__chapterhead">
+      <h2 class="xuan27__h2">如何用比对表做出更踏实的选择</h2>
+    </div>
+    <div class="xuan27__prose">
+      <p>挑选候选服务商时，建议按“先看周期与试错成本、再看协议兼容性、最后看流量弹性”的顺序阅读上表。倘若您手头使用的是较老版本的代理客户端，优先挑选协议支持范围更宽的选项能少踩很多订阅报错的坑；倘若两家价格非常接近，则更推荐先用月付起步较轻的一家验证本地网络表现，确认顺畅后再考虑长期档位。</p>
+      <p>此外，请留意两家之间是否存在“买断包”与“全年池”的差别：经常跨省出差或只在周末看片的用户，通常更能发挥弹性容量包的优势；而每天固定使用海外协作工具的用户，按月刷新的均衡档位往往更易控制预算上限。</p>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ dataset }}>
+    (() => {
+      const selA = document.getElementById('cmpA');
+      const selB = document.getElementById('cmpB');
+      const headA = document.getElementById('cmpHeadA');
+      const headB = document.getElementById('cmpHeadB');
+      const body = document.getElementById('cmpBody');
+      const bySlug = Object.fromEntries(dataset.map((d) => [d.slug, d]));
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('a') && bySlug[params.get('a')]) selA.value = params.get('a');
+      if (params.get('b') && bySlug[params.get('b')]) selB.value = params.get('b');
+      if (selA.value === selB.value && dataset.length > 1) {
+        selB.value = dataset.find((d) => d.slug !== selA.value).slug;
+      }
+
+      const escapeText = (str) => String(str);
+      const render = () => {
+        const a = bySlug[selA.value] || dataset[0];
+        const b = bySlug[selB.value] || dataset[1];
+        headA.textContent = `#${a.rank} ${a.name}`;
+        headB.textContent = `#${b.rank} ${b.name}`;
+        const rows = [
+          ['当前排位', `#${a.rank}`, `#${b.rank}`],
+          ['价格口径', a.isExclusive80Pct ? '8折参考价（附原价）' : '归档原价', b.isExclusive80Pct ? '8折参考价（附原价）' : '归档原价'],
+          ['线路属性', a.lineType, b.lineType],
+          ['协议支持', a.protocol, b.protocol],
+          ['代表起步', a.entryHeadline, b.entryHeadline],
+          ['最低月付', a.lowMonthly, b.lowMonthly],
+          ['最低年付', a.lowAnnual, b.lowAnnual],
+          ['最低单 GB', a.unitBest, b.unitBest],
+          ['归档档位数', `${a.planCount} 档`, `${b.planCount} 档`],
+          ['归档优惠码', a.couponCode, b.couponCode],
+        ];
+        body.replaceChildren();
+        for (const [label, va, vb] of rows) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th'); th.textContent = label;
+          const tda = document.createElement('td'); tda.textContent = escapeText(va);
+          const tdb = document.createElement('td'); tdb.textContent = escapeText(vb);
+          tr.append(th, tda, tdb);
+          body.appendChild(tr);
+        }
+        const linkTr = document.createElement('tr');
+        const linkTh = document.createElement('th'); linkTh.textContent = '完整档案';
+        const tdLa = document.createElement('td');
+        const aa = document.createElement('a'); aa.href = a.profileUrl; aa.textContent = `查看 ${a.name} 档案`; tdLa.appendChild(aa);
+        const tdLb = document.createElement('td');
+        const ab = document.createElement('a'); ab.href = b.profileUrl; ab.textContent = `查看 ${b.name} 档案`; tdLb.appendChild(ab);
+        linkTr.append(linkTh, tdLa, tdLb);
+        body.appendChild(linkTr);
+      };
+
+      selA.addEventListener('change', render);
+      selB.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import { SITE_INFO } from '@/data/navigation';
+import { absUrl } from '@/utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  robots?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  robots = 'index,follow',
+  ogType = 'website',
+  ogImage = '/images/og-default.svg',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = absUrl(canonicalPath);
+const imageUrl = ogImage.startsWith('http') ? ogImage : absUrl(ogImage);
+const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE_INFO.name} 更新订阅`} href={absUrl('/rss.xml')} />
+
+<meta property="og:site_name" content={SITE_INFO.name} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:locale" content="zh_CN" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{ldList.map((block) => (
+  <script type="application/ld+json" set:html={JSON.stringify(block)} />
+))}

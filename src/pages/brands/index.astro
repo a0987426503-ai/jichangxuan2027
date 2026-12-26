@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PriceDisplay from '@/components/PriceDisplay.astro';
+import { BRANDS, getBrandProfile, getPlansByBrand } from '@/data';
+import { getBrandEntryPrice } from '@/data/pricing';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const cards = BRANDS.map((b) => {
+  const bPlans = getPlansByBrand(b.slug);
+  return {
+    brand: b,
+    profile: getBrandProfile(b.slug),
+    planCount: bPlans.length,
+    entryPrice: getBrandEntryPrice(b, bPlans),
+  };
+});
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '品牌名录', url: '/brands/' },
+]);
+---
+<BaseLayout
+  title="20 家机场品牌档案名录 — 机场选2027"
+  description="浏览机场选2027 收录的全部 20 家核心服务商独立档案，查看各自的套餐结构、适用场景、局限说明与常见问题。"
+  canonicalPath="/brands/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>品牌名录</li>
+  </ul>
+
+  <div class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+    <div>
+      <p class="xuan27__eyebrow">品牌档案库</p>
+      <h1 class="xuan27__h1">20 家服务商独立档案名录</h1>
+      <p class="xuan27__lead">每份档案均围绕该品牌公开归档的线路、协议、周期、流量池规则与优惠条件独立整理，并配有 10 条专属问答。</p>
+    </div>
+  </div>
+
+  <section class="xuan27__chapter" aria-label="20 家品牌网格">
+    <div class="xuan27__tilegrid">
+      {cards.map(({ brand, profile, planCount, entryPrice }) => (
+        <article class="xuan27__panel" style={brand.rank === 1 ? 'border-color:var(--xuan-berry);' : undefined}>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <span class="xuan27__tag xuan27__mono">#{String(brand.rank).padStart(2, '0')}</span>
+            {brand.discountPolicy === 'exclusive_80pct_reference' ? (
+              <span class="xuan27__tag xuan27__tag--berry">8折参考</span>
+            ) : (
+              <span class="xuan27__tag">{planCount} 档方案</span>
+            )}
+          </div>
+          <h2 class="xuan27__h3"><a href={`/brands/${brand.slug}/`} style="color:inherit;text-decoration:none;">{brand.name}</a></h2>
+          <p class="xuan27__note" style="margin:0 0 12px;">{profile.tagline}</p>
+          <PriceDisplay price={entryPrice} />
+          <p class="xuan27__note" style="margin-top:10px;">{brand.lineType} · {brand.protocol}</p>
+          <p style="margin:12px 0 0;"><a href={`/brands/${brand.slug}/`}>阅读完整档案 →</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

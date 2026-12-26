@@ -1,0 +1,351 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, HOME_FAQS, PLANS, STATS_SUMMARY, getBrandProfile, getPlansByBrand } from '@/data';
+import { fmtCny, getBrandEntryPrice, getBrandLowestMonthlyPlan } from '@/data/pricing';
+import { buildFaqJsonLd, buildOrgJsonLd, buildWebsiteJsonLd } from '@/utils/seo';
+
+const topNine = BRANDS.slice(0, 9);
+const ledgerRows = topNine.map((b) => {
+  const bPlans = getPlansByBrand(b.slug);
+  return {
+    brand: b,
+    profile: getBrandProfile(b.slug),
+    planCount: bPlans.length,
+    entryPrice: getBrandEntryPrice(b, bPlans),
+    lowMonthly: getBrandLowestMonthlyPlan(b, bPlans),
+  };
+});
+
+// Group all 20 core brands truthfully by their real billing cycles in SSOT
+const brandsWithMonthly = BRANDS.filter((b) => PLANS.some((p) => p.brandSlug === b.slug && p.billingCycle === 'monthly'));
+const brandsWithAnnualReset = BRANDS.filter((b) => PLANS.some((p) => p.brandSlug === b.slug && p.billingCycle === 'annual'));
+const brandsWithAnnualPool = BRANDS.filter((b) => PLANS.some((p) => p.brandSlug === b.slug && p.quotaPeriod === 'annual_pool'));
+const brandsWithOnetime = BRANDS.filter((b) => PLANS.some((p) => p.brandSlug === b.slug && p.billingCycle === 'onetime'));
+
+const brandsWithCoupon = BRANDS.filter((b) => Boolean(b.couponCode));
+const couponsAlpha = brandsWithCoupon.filter((b) => /^[A-Za-z]+$/.test(b.couponCode || ''));
+const couponsMixed = brandsWithCoupon.filter((b) => /\d/.test(b.couponCode || ''));
+const brandsWithoutCoupon = BRANDS.filter((b) => !b.couponCode);
+
+const brandsDualProto = BRANDS.filter((b) => /Trojan/i.test(b.protocol));
+const brandsVlessOnly = BRANDS.filter((b) => !/Trojan/i.test(b.protocol));
+const brandsWithBgp = BRANDS.filter((b) => /BGP/i.test(b.lineType));
+const brandsPureLine = BRANDS.filter((b) => !/BGP/i.test(b.lineType));
+
+const jsonLd = [
+  buildWebsiteJsonLd(),
+  buildOrgJsonLd(),
+  buildFaqJsonLd(HOME_FAQS),
+];
+---
+<BaseLayout
+  title="机场选2027 — 按预算、计费周期与线路条件选型的中文机场年鉴"
+  description="机场选2027 收录 20 家服务商档案与 78 档 2026-12 归档参考套餐，提供年付月均价折算、周期矩阵、优惠码速查、双品牌比对、文章目录与全站问答中心。"
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <header class="xuan27__masthead">
+    <hgroup>
+      <p class="xuan27__eyebrow"><time datetime="2026-12-24">2027 选型年鉴</time></p>
+      <h1 class="xuan27__h1">先看计费周期与真实门槛，再决定哪家机场更合用</h1>
+      <p class="xuan27__lead">
+        把 <data value="20">20 家</data>常见服务商、<data value="78">78 档</data>参考资费与协议属性放在同一套尺规里比对。年付方案统一以折合月均价作主读数，并保留一次支付年费总额，减少跨周期看错成本的情况。
+      </p>
+      <p class="xuan27__actions">
+        <a class="xuan27__btn" href="/rankings/">浏览综合排行</a>
+        <a class="xuan27__btn xuan27__btn--ghost" href="/plans/">筛选全部套餐</a>
+      </p>
+      <small class="xuan27__note">
+        排行含固定排位与持久化随机顺序，并非独立测速榜；价格为 <time datetime="2026-12">2026-12</time> 归档参考快照，实际以服务商结算页为准。
+      </small>
+    </hgroup>
+
+    <form class="xuan27__selector" id="quickSelector" action="/plans/" method="get" aria-label="三步快速选型台">
+      <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;">
+        <legend class="xuan27__selectortitle">三步快速选型台</legend>
+        <p class="xuan27__field" style="margin:0;">
+          <label for="qsCycle">偏好计费周期</label>
+          <select class="xuan27__select" id="qsCycle" name="cycle">
+            <optgroup label="常见付费周期">
+              <option value="all">全部周期都看看</option>
+              <option value="monthly">按月续费（试错成本低）</option>
+              <option value="annual">按年续费 / 弹性年付</option>
+            </optgroup>
+            <optgroup label="备用买断">
+              <option value="onetime">一次性买断（不限时备用）</option>
+            </optgroup>
+          </select>
+        </p>
+        <p class="xuan27__field" style="margin:0;">
+          <label for="qsBudget">单月/单次预算上限（元）</label>
+          <select class="xuan27__select" id="qsBudget" name="max">
+            <option value="15">15 元以内</option>
+            <option value="25" selected>25 元以内</option>
+            <option value="50">50 元以内</option>
+            <option value="120">120 元以内</option>
+            <option value="999">不限预算</option>
+          </select>
+        </p>
+        <p class="xuan27__field" style="margin:0;">
+          <label for="qsGb">最低流量期望（GB）</label>
+          <select class="xuan27__select" id="qsGb" name="minGb">
+            <option value="0">不限流量</option>
+            <option value="60" selected>60 GB 及以上</option>
+            <option value="120">120 GB 及以上</option>
+            <option value="250">250 GB 及以上</option>
+          </select>
+        </p>
+        <button type="submit" class="xuan27__btn" style="width:100%;">前往套餐账单筛选</button>
+      </fieldset>
+    </form>
+  </header>
+
+  <figure class="xuan27__chapter" style="margin:0 0 44px;" aria-label="前九名速览账本">
+    <figcaption class="xuan27__chapterhead">
+      <strong class="xuan27__h2">当前前 9 名选型账本</strong>
+      <a class="xuan27__more" href="/rankings/">查看完整 20 家排行 →</a>
+    </figcaption>
+    <table class="xuan27__table" style="min-width:0;border:1px solid var(--xuan-rule);border-radius:var(--xuan-radius-md);overflow:hidden;">
+      <caption style="text-align:left;padding:0 0 8px;font-size:0.84rem;color:var(--xuan-ink-soft);">年付方案均突出显示折合月均价，并保留实际年付总额；仅环球梯执行 8 折参考口径。</caption>
+      <colgroup>
+        <col style="width:68px;" />
+        <col />
+        <col style="width:170px;" />
+        <col style="width:210px;" />
+        <col style="width:108px;" />
+        <col style="width:66px;" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">位次</th>
+          <th scope="col">服务商与定位</th>
+          <th scope="col">线路 / 协议</th>
+          <th scope="col">代表起步价</th>
+          <th scope="col">月付最低</th>
+          <th scope="col">档案</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ledgerRows.map(({ brand, profile, planCount, entryPrice, lowMonthly }) => (
+          <tr style={brand.rank === 1 ? 'background:var(--xuan-berry-soft);' : undefined}>
+            <th scope="row" class="xuan27__mono">#{String(brand.rank).padStart(2, '0')}</th>
+            <td>
+              <a href={`/brands/${brand.slug}/`}><strong>{brand.name}</strong></a>
+              {brand.discountPolicy === 'exclusive_80pct_reference' && (
+                <mark style="margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--xuan-berry);color:var(--xuan-ivory);font-size:0.72rem;font-family:var(--xuan-font-mono);">8折参考</mark>
+              )}
+              {brand.couponCode && (
+                <kbd style="margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--xuan-bronze-soft);color:var(--xuan-bronze);font-size:0.72rem;font-family:var(--xuan-font-mono);">{brand.couponCode}</kbd>
+              )}
+              <br />
+              <small style="color:var(--xuan-ink-soft);">{profile.tagline}<span style="white-space:nowrap;">（{planCount} 档）</span></small>
+            </td>
+            <td>{brand.lineType}<br /><small class="xuan27__mono" style="color:var(--xuan-ink-soft);">{brand.protocol}</small></td>
+            <td>
+              <data value={String(entryPrice.annualMonthlyEqCny ?? entryPrice.displayPriceCny)} class="xuan27__pricemain">{entryPrice.priceHeadline}</data>
+              {entryPrice.isExclusive80Pct && (
+                <s class="xuan27__strike xuan27__mono">
+                  原{entryPrice.annualMonthlyEqCny !== null && entryPrice.originalAnnualMonthlyEqCny !== null
+                    ? `约 ${fmtCny(entryPrice.originalAnnualMonthlyEqCny)}/月`
+                    : fmtCny(entryPrice.originalPriceCny)}
+                </s>
+              )}
+              <br /><small class="xuan27__pricesub">{entryPrice.priceSubnote}</small>
+            </td>
+            <td class="xuan27__mono">{lowMonthly ? lowMonthly.priceHeadline : '无月付档'}</td>
+            <td><a href={`/brands/${brand.slug}/`}>详情</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </figure>
+
+  <figure class="xuan27__chapter" style="margin:0 0 44px;" aria-label="四类计费周期分布速查">
+    <figcaption class="xuan27__chapterhead">
+      <strong class="xuan27__h2">20 家服务商计费周期分布速查</strong>
+      <a class="xuan27__more" href="/plans/">按周期筛选 78 档套餐 →</a>
+    </figcaption>
+    <table class="xuan27__table" style="min-width:0;border:1px solid var(--xuan-rule);border-radius:var(--xuan-radius-md);overflow:hidden;">
+      <colgroup>
+        <col style="width:165px;" />
+        <col style="width:90px;" />
+        <col />
+        <col style="width:110px;" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">计费与流量形态</th>
+          <th scope="col">涵盖家数</th>
+          <th scope="col">对应服务商档案（按当前排位）</th>
+          <th scope="col">直达筛选</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">月付当期有效</th>
+          <td class="xuan27__mono">{brandsWithMonthly.length} 家</td>
+          <td>{brandsWithMonthly.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+          <td><a href="/plans/?cycle=monthly">看月付</a></td>
+        </tr>
+        <tr>
+          <th scope="row">年付按月刷新</th>
+          <td class="xuan27__mono">{brandsWithAnnualReset.length} 家</td>
+          <td>{brandsWithAnnualReset.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+          <td><a href="/plans/?cycle=annual">看年付</a></td>
+        </tr>
+        <tr>
+          <th scope="row">全年共用总量池</th>
+          <td class="xuan27__mono">{brandsWithAnnualPool.length} 家</td>
+          <td>{brandsWithAnnualPool.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+          <td><a href="/plans/?cycle=annual">看年包</a></td>
+        </tr>
+        <tr>
+          <th scope="row">买断不设到期清零</th>
+          <td class="xuan27__mono">{brandsWithOnetime.length} 家</td>
+          <td>{brandsWithOnetime.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+          <td><a href="/plans/?cycle=onetime">看买断</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <figure class="xuan27__chapter" style="margin:0 0 44px;" aria-label="公开优惠码与价格口径速查">
+    <figcaption class="xuan27__chapterhead">
+      <strong class="xuan27__h2">公开优惠码与口径速查</strong>
+      <a class="xuan27__more" href="/methodology/">查阅口径细则 →</a>
+    </figcaption>
+    <table class="xuan27__table" style="min-width:0;border:1px solid var(--xuan-rule);border-radius:var(--xuan-radius-md);overflow:hidden;">
+      <colgroup>
+        <col style="width:185px;" />
+        <col />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">分类项目</th>
+          <th scope="col">服务商与当前代码（最终以结账画面为准）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">含数字代码（{couponsMixed.length} 家）</th>
+          <td>
+            {couponsMixed.map((b, i) => (
+              <>{i > 0 && ' · '}<kbd style="padding:1px 6px;border-radius:999px;background:var(--xuan-bronze-soft);color:var(--xuan-bronze);font-size:0.74rem;font-family:var(--xuan-font-mono);">{b.couponCode}</kbd>（<a href={`/brands/${b.slug}/`}>{b.name}</a>）</>
+            ))}
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">纯字母代码（{couponsAlpha.length} 家）</th>
+          <td>
+            {couponsAlpha.map((b, i) => (
+              <>{i > 0 && ' · '}<kbd style="padding:1px 6px;border-radius:999px;background:var(--xuan-bronze-soft);color:var(--xuan-bronze);font-size:0.74rem;font-family:var(--xuan-font-mono);">{b.couponCode}</kbd>（<a href={`/brands/${b.slug}/`}>{b.name}</a>）</>
+            ))}
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">无公开代码归档（{brandsWithoutCoupon.length} 家）</th>
+          <td>{brandsWithoutCoupon.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <figure class="xuan27__chapter" style="margin:0 0 44px;" aria-label="协议与线路特征速查">
+    <figcaption class="xuan27__chapterhead">
+      <strong class="xuan27__h2">协议支持与线路形态速查</strong>
+      <a class="xuan27__more" href="/brands/">浏览 20 家档案 →</a>
+    </figcaption>
+    <table class="xuan27__table" style="min-width:0;border:1px solid var(--xuan-rule);border-radius:var(--xuan-radius-md);overflow:hidden;">
+      <colgroup>
+        <col style="width:185px;" />
+        <col style="width:90px;" />
+        <col />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">维度分组</th>
+          <th scope="col">家数</th>
+          <th scope="col">对应服务商档案</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">双协议（含 Trojan）</th>
+          <td class="xuan27__mono">{brandsDualProto.length} 家</td>
+          <td>{brandsDualProto.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+        </tr>
+        <tr>
+          <th scope="row">单协议（VLESS）</th>
+          <td class="xuan27__mono">{brandsVlessOnly.length} 家</td>
+          <td>{brandsVlessOnly.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+        </tr>
+        <tr>
+          <th scope="row">含 BGP 多线标识</th>
+          <td class="xuan27__mono">{brandsWithBgp.length} 家</td>
+          <td>{brandsWithBgp.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+        </tr>
+        <tr>
+          <th scope="row">IEPL / IPLC 专线标识</th>
+          <td class="xuan27__mono">{brandsPureLine.length} 家</td>
+          <td>{brandsPureLine.map((b, i) => <>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <figure class="xuan27__chapter" style="margin:0 0 44px;" aria-label="常备栏目入口">
+    <figcaption class="xuan27__chapterhead">
+      <strong class="xuan27__h2">常备工具与内容入口</strong>
+    </figcaption>
+    <table class="xuan27__table" style="min-width:0;border:1px solid var(--xuan-rule);border-radius:var(--xuan-radius-md);overflow:hidden;">
+      <thead>
+        <tr>
+          <th scope="col">入口栏目</th>
+          <th scope="col">适合解决的问题</th>
+          <th scope="col">直达</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">套餐账单与横向比对</th>
+          <td>按月付、年付折算与买断包筛选全部 {STATS_SUMMARY.planCount} 档参考方案，或任选两家并排对照。</td>
+          <td><a href="/compare/">打开双品牌比对 →</a></td>
+        </tr>
+        <tr>
+          <th scope="row">单 GB 与流量估算器</th>
+          <td>在浏览器本地算清“全年共用池”与“月刷档”真实单价，并预估自身月流量需求。</td>
+          <td><a href="/tools/">打开测算工具 →</a></td>
+        </tr>
+        <tr>
+          <th scope="row">正式文章总目录</th>
+          <td>按客户端、线路协议、品牌分析、流媒体与 AI 场景、排错五大主题查阅独立目录索引。</td>
+          <td><a href="/articles/">浏览文章目录 →</a></td>
+        </tr>
+        <tr>
+          <th scope="row">全站问答中心</th>
+          <td>集中检索全部 {STATS_SUMMARY.uniqueTotalFaqCount} 条去重选型与品牌专属问答，展开即读完整说明。</td>
+          <td><a href="/faq/">查阅问答中心 →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <blockquote class="xuan27__panel xuan27__panel--mist" style="margin:0 0 40px;">
+    <strong>选型原则提示：</strong> 先确认常用终端客户端与协议兼容性，再比较单月实际用量与年付锁定期风险；不要只看单一宣传带宽或账面总流量做长期预付决定。<cite style="display:block;margin-top:6px;font-style:normal;font-size:0.84rem;color:var(--xuan-ink-soft);">—— 机场选2027 编辑口径说明（<a href="/methodology/">阅读完整方法论</a>）</cite>
+  </blockquote>
+
+  <figure class="xuan27__chapter" style="margin:0;" aria-label="选型常见问题">
+    <figcaption class="xuan27__chapterhead">
+      <strong class="xuan27__h2">选型常见问题</strong>
+      <data value={String(HOME_FAQS.length)} class="xuan27__tag xuan27__mono">{HOME_FAQS.length} 条问答</data>
+    </figcaption>
+    <p class="xuan27__faqlist" style="margin:0;display:block;">
+      {HOME_FAQS.map((item, idx) => (
+        <details class="xuan27__faqitem" style="margin-bottom:10px;" open={idx === 0}>
+          <summary>{item.question}</summary>
+          <p class="xuan27__faqanswer" style="margin:0;">{item.answer}</p>
+        </details>
+      ))}
+    </p>
+  </figure>
+</BaseLayout>

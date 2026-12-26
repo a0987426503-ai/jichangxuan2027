@@ -1,0 +1,148 @@
+---
+import { NAV_ITEMS, SITE_INFO } from '@/data/navigation';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const primaryNav = NAV_ITEMS.filter((i) => i.group === 'primary');
+const utilityNav = NAV_ITEMS.filter((i) => i.group === 'utility');
+
+function isCurrent(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+<aside class="xuan27__rail" aria-label="站点导航栏">
+  <a class="xuan27__brandmark" href="/">
+    <svg class="xuan27__seal" viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true">
+      <polygon points="22,6 42,6 58,22 58,42 42,58 22,58 6,42 6,22" stroke="currentColor" stroke-width="2.6"/>
+      <polygon points="24,11 40,11 53,24 53,40 40,53 24,53 11,40 11,24" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="24" font-weight="700" fill="currentColor">选</text>
+    </svg>
+    <span class="xuan27__brandcopy">
+      <span class="xuan27__brandname">{SITE_INFO.name}</span>
+      <span class="xuan27__brandsub">2027 · VOL.01 年鉴</span>
+    </span>
+  </a>
+
+  <nav class="xuan27__railnav" aria-label="主导航">
+    <p class="xuan27__railgroup">第一卷 · 核心目录</p>
+    {primaryNav.map((item, idx) => (
+      <a
+        class="xuan27__raillink"
+        href={item.href}
+        aria-current={isCurrent(item.href) ? 'page' : undefined}
+      >
+        <span class="xuan27__railidx xuan27__mono">{String(idx + 1).padStart(2, '0')}</span>
+        <span class="xuan27__raillabel">{item.label}</span>
+      </a>
+    ))}
+
+    <p class="xuan27__railgroup">附录 · 工具与说明</p>
+    {utilityNav.map((item, idx) => (
+      <a
+        class="xuan27__raillink"
+        href={item.href}
+        aria-current={isCurrent(item.href) ? 'page' : undefined}
+      >
+        <span class="xuan27__railidx xuan27__mono">{String(primaryNav.length + idx + 1).padStart(2, '0')}</span>
+        <span class="xuan27__raillabel">{item.label}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="xuan27__railfoot">
+    <a class="xuan27__searchbtn" href="/search/" aria-current={isCurrent('/search/') ? 'page' : undefined}>
+      <span>检索年鉴内容</span>
+      <span class="xuan27__mono">⌘</span>
+    </a>
+    <p class="xuan27__railmeta xuan27__mono">快照 2026-12 · 20 档案 / 78 档</p>
+  </div>
+</aside>
+
+<header class="xuan27__mobbar">
+  <a class="xuan27__brandmark xuan27__brandmark--mob" href="/">
+    <svg class="xuan27__seal" viewBox="0 0 64 64" width="30" height="30" fill="none" aria-hidden="true">
+      <polygon points="22,6 42,6 58,22 58,42 42,58 22,58 6,42 6,22" stroke="currentColor" stroke-width="2.8"/>
+      <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="25" font-weight="700" fill="currentColor">选</text>
+    </svg>
+    <span class="xuan27__brandname xuan27__brandname--mob">{SITE_INFO.name}</span>
+  </a>
+  <button
+    type="button"
+    class="xuan27__mobtoggle"
+    id="xuanDrawerOpen"
+    aria-controls="xuanMobileDrawer"
+    aria-expanded="false"
+  >
+    目录
+  </button>
+</header>
+
+<div class="xuan27__drawer" id="xuanMobileDrawer" data-open="false" aria-hidden="true">
+  <div class="xuan27__drawerpanel" role="dialog" aria-modal="true" aria-label="移动端菜单">
+    <div class="xuan27__drawerhead">
+      <span style="display:inline-flex;align-items:center;gap:9px;">
+        <svg class="xuan27__seal" viewBox="0 0 64 64" width="28" height="28" fill="none" aria-hidden="true">
+          <polygon points="22,6 42,6 58,22 58,42 42,58 22,58 6,42 6,22" stroke="currentColor" stroke-width="2.8"/>
+          <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="25" font-weight="700" fill="currentColor">选</text>
+        </svg>
+        <span class="xuan27__brandname">{SITE_INFO.name}</span>
+      </span>
+      <button type="button" class="xuan27__mobtoggle" id="xuanDrawerClose">关闭</button>
+    </div>
+    <nav class="xuan27__railnav" aria-label="移动端主导航">
+      <p class="xuan27__railgroup">第一卷 · 核心目录</p>
+      {primaryNav.map((item, idx) => (
+        <a
+          class="xuan27__raillink"
+          href={item.href}
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+        >
+          <span class="xuan27__railidx xuan27__mono">{String(idx + 1).padStart(2, '0')}</span>
+          <span class="xuan27__raillabel">{item.label}</span>
+        </a>
+      ))}
+      <p class="xuan27__railgroup">附录 · 工具与说明</p>
+      {utilityNav.map((item, idx) => (
+        <a
+          class="xuan27__raillink"
+          href={item.href}
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+        >
+          <span class="xuan27__railidx xuan27__mono">{String(primaryNav.length + idx + 1).padStart(2, '0')}</span>
+          <span class="xuan27__raillabel">{item.label}</span>
+        </a>
+      ))}
+      <a class="xuan27__raillink" href="/search/" aria-current={isCurrent('/search/') ? 'page' : undefined}>
+        <span class="xuan27__railidx xuan27__mono">08</span>
+        <span class="xuan27__raillabel">全站搜索</span>
+      </a>
+    </nav>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const openBtn = document.getElementById('xuanDrawerOpen');
+    const closeBtn = document.getElementById('xuanDrawerClose');
+    const drawer = document.getElementById('xuanMobileDrawer');
+    if (!openBtn || !closeBtn || !drawer) return;
+    const setOpen = (next) => {
+      drawer.setAttribute('data-open', next ? 'true' : 'false');
+      drawer.setAttribute('aria-hidden', next ? 'false' : 'true');
+      openBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      document.body.style.overflow = next ? 'hidden' : '';
+      if (next) closeBtn.focus();
+      else openBtn.focus();
+    };
+    openBtn.addEventListener('click', () => setOpen(true));
+    closeBtn.addEventListener('click', () => setOpen(false));
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) setOpen(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.getAttribute('data-open') === 'true') setOpen(false);
+    });
+  })();
+</script>

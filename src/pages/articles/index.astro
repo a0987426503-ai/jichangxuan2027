@@ -1,0 +1,179 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS } from '@/data';
+import { PUBLISHED_ARTICLES } from '@/data/articles';
+import rawPlan from '@/data/articles-plan-200.json';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const topicLabels: Record<string, string> = {
+  clients: '客户端与系统选型',
+  network: '线路协议与计费机制',
+  brands: '品牌分析与横向比对',
+  scenarios: '流媒体与 AI 场景',
+  troubleshoot: '风险排查与故障处理',
+};
+
+const brandNameMap = new Map(BRANDS.map((b) => [b.slug, b.name]));
+const publishedSlugSet = new Set(PUBLISHED_ARTICLES.map((a) => a.slug));
+
+// Strip all internal scheduling fields (batch/shard/pilot10/status) before rendering
+const publicTopics = ((rawPlan as { articles?: Array<Record<string, unknown>> }).articles ?? []).map((a) => {
+  const slug = String(a.slug ?? '');
+  const isPublished = publishedSlugSet.has(slug);
+  return {
+    slug,
+    isPublished,
+    href: isPublished ? `/articles/${slug}/` : null,
+    title: String(a.title ?? ''),
+    topic: String(a.topic ?? 'network'),
+    topicLabel: topicLabels[String(a.topic ?? 'network')] ?? '选购指南',
+    primaryKeyword: String(a.primaryKeyword ?? ''),
+    uniqueAngle: String(a.uniqueAngle ?? ''),
+    relatedNames: Array.isArray(a.relatedBrands)
+      ? (a.relatedBrands as string[]).map((s) => brandNameMap.get(s)).filter(Boolean)
+      : [],
+  };
+});
+
+// Put published full articles first so readers see real articles immediately
+publicTopics.sort((a, b) => Number(b.isPublished) - Number(a.isPublished));
+
+const topicCounts = Object.entries(topicLabels).map(([key, label]) => ({
+  key,
+  label,
+  count: publicTopics.filter((t) => t.topic === key).length,
+}));
+
+const publishedCount = PUBLISHED_ARTICLES.length;
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '文章目录', url: '/articles/' },
+]);
+---
+<BaseLayout
+  title={`正式文章总目录与选购主题索引 — 机场选2027`}
+  description={`机场选2027 独立文章总目录，现已开放 ${publishedCount} 篇完整原创长文并按五大主题索引全部 ${publicTopics.length} 项选题。`}
+  canonicalPath="/articles/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>文章目录</li>
+  </ul>
+
+  <div class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+    <div>
+      <p class="xuan27__eyebrow">独立内容索引</p>
+      <h1 class="xuan27__h1">正式文章总目录与主题索引</h1>
+      <p class="xuan27__lead">
+        已上线 <data value={String(publishedCount)}>{publishedCount} 篇</data>完整原创长文，覆盖五大选购主题并同步汇整全部 {publicTopics.length} 项选题目录。每篇正文均附 10 条专属问答；如需查阅品牌参数与全站问答，也可前往 <a href="/brands/">20 家服务商档案</a> 或 <a href="/faq/">全站问答中心</a>。
+      </p>
+      <div class="xuan27__actions">
+        <a class="xuan27__btn" href={`/articles/${PUBLISHED_ARTICLES[0].slug}/`}>从选购决策框架读起</a>
+        <a class="xuan27__btn xuan27__btn--ghost" href="/faq/">前往问答中心</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="xuan27__chapter" aria-label="按主题筛选文章目录">
+    <div class="xuan27__filters">
+      <div class="xuan27__field">
+        <label for="artPub">阅读形态</label>
+        <select class="xuan27__select" id="artPub">
+          <option value="all">全部目录条目（{publicTopics.length}）</option>
+          <option value="published">仅看已上线长文（{publishedCount}）</option>
+        </select>
+      </div>
+      <div class="xuan27__field">
+        <label for="artTopic">主题方向</label>
+        <select class="xuan27__select" id="artTopic">
+          <option value="all">全部五大主题（{publicTopics.length}）</option>
+          {topicCounts.map((tc) => (
+            <option value={tc.key}>{tc.label}（{tc.count}）</option>
+          ))}
+        </select>
+      </div>
+      <div class="xuan27__field">
+        <label for="artQuery">关键词过滤</label>
+        <input class="xuan27__input" type="search" id="artQuery" placeholder="输入 Clash、IEPL、年付、品牌名等" />
+      </div>
+    </div>
+
+    <p class="xuan27__note" style="margin:0 0 14px;" id="artCount">当前匹配 {publicTopics.length} / {publicTopics.length} 项条目（含 {publishedCount} 篇完整长文）</p>
+
+    <div class="xuan27__tilegrid" id="artGrid">
+      {publicTopics.map((item) => (
+        <article
+          class={`xuan27__panel${item.isPublished ? ' xuan27__panel--warm' : ''}`}
+          data-topic={item.topic}
+          data-pub={item.isPublished ? 'published' : 'planned'}
+          data-search={`${item.title} ${item.primaryKeyword} ${item.uniqueAngle} ${item.relatedNames.join(' ')}`.toLowerCase()}
+        >
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="xuan27__tag">{item.topicLabel}</span>
+            {item.isPublished && (
+              <span class="xuan27__tag xuan27__tag--berry">已上线长文</span>
+            )}
+          </div>
+          <h2 class="xuan27__h3" style="margin-top:8px;">
+            {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+          </h2>
+          <p class="xuan27__note" style="margin:0 0 8px;">{item.uniqueAngle}</p>
+          <p class="xuan27__note" style="margin:0;">
+            核心词：<span class="xuan27__mono">{item.primaryKeyword}</span>
+          </p>
+          {item.relatedNames.length > 0 && (
+            <p class="xuan27__note" style="margin:6px 0 0;">关联档案：{item.relatedNames.join('、')}</p>
+          )}
+          {item.href && (
+            <p style="margin:12px 0 0;">
+              <a class="xuan27__more" href={item.href}>阅读全文与 10 条问答 →</a>
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const pubEl = document.getElementById('artPub');
+      const topicEl = document.getElementById('artTopic');
+      const queryEl = document.getElementById('artQuery');
+      const countEl = document.getElementById('artCount');
+      const cards = Array.from(document.querySelectorAll('#artGrid article'));
+
+      const params = new URLSearchParams(window.location.search);
+      const tParam = params.get('topic');
+      if (tParam && topicEl.querySelector(`option[value="${tParam}"]`)) {
+        topicEl.value = tParam;
+      }
+
+      const apply = () => {
+        const pub = pubEl.value;
+        const topic = topicEl.value;
+        const q = (queryEl.value || '').trim().toLowerCase();
+        let shown = 0;
+        let pubShown = 0;
+        for (const c of cards) {
+          const okP = pub === 'all' || c.dataset.pub === pub;
+          const okT = topic === 'all' || c.dataset.topic === topic;
+          const okQ = !q || (c.dataset.search || '').includes(q);
+          const show = okP && okT && okQ;
+          c.style.display = show ? '' : 'none';
+          if (show) {
+            shown++;
+            if (c.dataset.pub === 'published') pubShown++;
+          }
+        }
+        countEl.textContent = `当前匹配 ${shown} / ${cards.length} 项条目（含 ${pubShown} 篇完整长文）`;
+      };
+
+      pubEl.addEventListener('change', apply);
+      topicEl.addEventListener('change', apply);
+      queryEl.addEventListener('input', apply);
+      apply();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import { BRANDS } from '@/data';
+import { FOOTER_SECTIONS, SITE_INFO } from '@/data/navigation';
+
+const topNine = BRANDS.slice(0, 9);
+---
+<footer class="xuan27__footer" aria-label="站点页脚导航">
+  <div class="xuan27__footerinner">
+    <div class="xuan27__footergrid">
+      {FOOTER_SECTIONS.map((sec) => (
+        <div
+          class={`xuan27__footblock${sec.wide ? ' xuan27__footblock--wide' : ''}`}
+          data-footer-section={sec.key}
+        >
+          <strong class="xuan27__foottitle" style="display:block;">{sec.title}</strong>
+          {sec.type === 'brand' ? (
+            <address style="font-style:normal;">
+              <p class="xuan27__foottext">
+                <strong>{SITE_INFO.name}</strong>（{SITE_INFO.domain}）是一份专注机场选型与套餐比对的独立年鉴，汇整 20 家服务商公开档案、78 档参考资费、周期折算规则与常见问题解答。
+              </p>
+              <p class="xuan27__foottext">
+                固定排位与持久化随机顺序属于本站业务排序规则，不等同于独立测速结论。部分外部跳转包含推广参数，详情见<a href="/disclosure/" style="color:#fefdfb;text-decoration:underline;">商业推广披露</a>。
+              </p>
+              <p style="margin:14px 0 0;">
+                <a
+                  class="xuan27__pilllink"
+                  href={SITE_INFO.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Telegram：{SITE_INFO.telegramHandle}
+                </a>
+              </p>
+            </address>
+          ) : sec.type === 'rankings' ? (
+            <menu class="xuan27__footlist">
+              <li><a href="/rankings/">2027 综合排行榜总览</a></li>
+              {topNine.map((b) => (
+                <li><a href={`/brands/${b.slug}/`}>第 {b.rank} 名 · {b.name}</a></li>
+              ))}
+            </menu>
+          ) : (
+            <menu class="xuan27__footlist">
+              {sec.links?.map((lnk) => (
+                <li><a href={lnk.href}>{lnk.label}</a></li>
+              ))}
+              {sec.key === 'legal' && (
+                <li>
+                  <a href={SITE_INFO.telegramUrl} target="_blank" rel="noopener noreferrer">
+                    TG 联络：{SITE_INFO.telegramHandle}
+                  </a>
+                </li>
+              )}
+            </menu>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="xuan27__footbottom">
+      <span>© 2027 {SITE_INFO.name}（{SITE_INFO.domain}）· 仅供选型信息参考，不构成服务商官方承诺。</span>
+      <span>联络与勘误：<a href={SITE_INFO.telegramUrl} target="_blank" rel="noopener noreferrer" style="color:#fefdfb;">{SITE_INFO.telegramHandle}</a></span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <polygon points="22,6 42,6 58,22 58,42 42,58 22,58 6,42 6,22" fill="#fcf9f3" stroke="#7c441c" stroke-width="2.5"/>
+  <polygon points="24,11 40,11 53,24 53,40 40,53 24,53 11,40 11,24" stroke="#b39f82" stroke-width="1"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="25" font-weight="700" fill="#5a2f11">选</text>
+</svg>

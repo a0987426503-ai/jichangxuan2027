@@ -1,0 +1,72 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import SeoHead from '@/components/SeoHead.astro';
+import BrandRail from '@/components/BrandRail.astro';
+import AlmanacFooter from '@/components/AlmanacFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  robots?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const props = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SeoHead {...props} />
+  </head>
+  <body>
+    <a class="xuan27__skip" href="#main-content">跳到主要内容</a>
+    <div class="xuan27__shell">
+      <BrandRail currentPath={props.canonicalPath} />
+      <div class="xuan27__canvas">
+        <main id="main-content" class="xuan27__stage">
+          <slot />
+        </main>
+        <AlmanacFooter />
+      </div>
+    </div>
+    <script is:inline>
+      (() => {
+        document.addEventListener('click', async (ev) => {
+          const btn = ev.target && ev.target.closest ? ev.target.closest('[data-copy-coupon]') : null;
+          if (!btn) return;
+          const code = btn.getAttribute('data-copy-coupon') || '';
+          const orig = btn.textContent || '复制';
+          if (!code) return;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(code);
+              btn.textContent = '已复制';
+            } else {
+              throw new Error('clipboard unavailable');
+            }
+          } catch {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = code;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.left = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              const ok = document.execCommand('copy');
+              document.body.removeChild(ta);
+              btn.textContent = ok ? '已复制' : '请手动复制';
+            } catch {
+              btn.textContent = '请手动复制';
+            }
+          }
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+      })();
+    </script>
+  </body>
+</html>

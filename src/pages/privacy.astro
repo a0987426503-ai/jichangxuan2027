@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '隐私说明', url: '/privacy/' },
+]);
+---
+<BaseLayout
+  title="隐私说明 — 机场选2027"
+  description="说明机场选2027 的纯静态架构特点、零账户登录设计、本地浏览器计算方式与外部站点跳转隐私边界。"
+  canonicalPath="/privacy/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>隐私说明</li>
+  </ul>
+
+  <div class="xuan27__prose">
+    <h1 class="xuan27__h1">隐私说明</h1>
+    <p>机场选2027 采用纯静态网页架构发布，不设会员中心、登录系统、留言板或任何在线收款环节。浏览本站页面无需提供手机号、邮箱、证件号或银行卡信息，本站也不建立个人用户画像。</p>
+
+    <h2 class="xuan27__h2" style="margin-top:24px;">一、选型工具与本地运算</h2>
+    <p>首页的三步快速选型台、套餐账单筛选栏、双品牌比对器以及单 GB 成本测算器，全部依赖访客设备上的浏览器脚本就地运算。您在输入框里填写的金额、流量或视频观看时长仅停留在当前标签页内存中，刷新页面即自动清空，不会被回传到任何后台服务器。</p>
+
+    <h2 class="xuan27__h2" style="margin-top:24px;">二、站内全文搜索机制</h2>
+    <p>搜索页面采用预生成的静态倒排索引文件，用户输入关键词后直接从静态文件匹配对应段落，不依赖第三方云端搜索服务记录查询词。</p>
+
+    <h2 class="xuan27__h2" style="margin-top:24px;">三、复制按钮与剪贴板权限</h2>
+    <p>品牌档案页的“复制优惠码”按钮仅在您主动点击时，将对应优惠码文本写入系统剪贴板，本站脚本不会读取剪贴板内的其他既有内容。</p>
+
+    <h2 class="xuan27__h2" style="margin-top:24px;">四、跳转第三方站点后的边界</h2>
+    <p>当您主动点击服务商注册链接或 Telegram 联络入口离开本域名后，浏览器访问行为与注册表单中的数据收集、Cookie 策略均转由目标站点自行负责，请务必在填写资料前查阅对方公开的隐私条款。</p>
+  </div>
+</BaseLayout>

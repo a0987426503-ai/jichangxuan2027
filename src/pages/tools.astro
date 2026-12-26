@@ -1,0 +1,133 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: '选型首页', url: '/' },
+  { name: '选型工具', url: '/tools/' },
+]);
+---
+<BaseLayout
+  title="单 GB 成本与月度流量测算工具 — 机场选2027"
+  description="在浏览器本地估算套餐实际单 GB 成本、年付折合月均花费与个人日常流量消耗，帮您避开账面低价误区。"
+  canonicalPath="/tools/"
+  jsonLd={jsonLd}
+>
+  <ul class="xuan27__crumb" aria-label="面包屑">
+    <li><a href="/">选型首页</a></li>
+    <li>选型工具</li>
+  </ul>
+
+  <div class="xuan27__masthead" style="grid-template-columns:minmax(0,1fr);">
+    <div>
+      <p class="xuan27__eyebrow">实用测算</p>
+      <h1 class="xuan27__h1">单 GB 成本与月度流量估算器</h1>
+      <p class="xuan27__lead">无需登录或联网请求，直接在当前网页里把不同计费周期的套餐折算成可比较的真实单价，并估算日常上网大约需要准备多少容量。</p>
+    </div>
+  </div>
+
+  <section class="xuan27__chapter" aria-label="成本计算与流量估算">
+    <div class="xuan27__tilegrid">
+      <div class="xuan27__panel">
+        <h2 class="xuan27__h3">套餐真实单 GB 成本计算器</h2>
+        <div class="xuan27__field" style="margin-top:12px;">
+          <label for="calcPrice">实际支付总价（元）</label>
+          <input class="xuan27__input" type="number" id="calcPrice" min="1" step="0.1" value="96" />
+        </div>
+        <div class="xuan27__field" style="margin-top:10px;">
+          <label for="calcCycle">计费与流量模式</label>
+          <select class="xuan27__select" id="calcCycle">
+            <option value="annual_monthly_reset" selected>年付 · 按月刷新额度</option>
+            <option value="annual_pool">年付 · 整年共享总量</option>
+            <option value="monthly">月付 · 单月周期</option>
+            <option value="onetime">买断 · 不设到期清零</option>
+          </select>
+        </div>
+        <div class="xuan27__field" style="margin-top:10px;">
+          <label for="calcGb">套餐标注流量（GB）</label>
+          <input class="xuan27__input" type="number" id="calcGb" min="1" step="1" value="60" />
+        </div>
+        <div class="xuan27__selectorout" style="margin-top:14px;" id="calcOut"></div>
+      </div>
+
+      <div class="xuan27__panel xuan27__panel--mist">
+        <h2 class="xuan27__h3">个人月度流量粗算</h2>
+        <div class="xuan27__field" style="margin-top:12px;">
+          <label for="useWeb">每日网页 / 邮件 / AI 问答（小时）</label>
+          <input class="xuan27__input" type="number" id="useWeb" min="0" step="0.5" value="2" />
+        </div>
+        <div class="xuan27__field" style="margin-top:10px;">
+          <label for="useHd">每周 1080P 视频（小时）</label>
+          <input class="xuan27__input" type="number" id="useHd" min="0" step="0.5" value="5" />
+        </div>
+        <div class="xuan27__field" style="margin-top:10px;">
+          <label for="use4k">每周 4K 超清视频（小时）</label>
+          <input class="xuan27__input" type="number" id="use4k" min="0" step="0.5" value="1" />
+        </div>
+        <div class="xuan27__selectorout" style="margin-top:14px;background:var(--xuan-ivory);" id="useOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="xuan27__chapter" aria-label="测算口径示例说明">
+    <div class="xuan27__chapterhead">
+      <h2 class="xuan27__h2">读懂测算结果的三个实用窍门</h2>
+    </div>
+    <div class="xuan27__prose">
+      <p><strong>一、把“未用完作废”算进真实成本：</strong> 如果您每个月实际只消耗 35GB，那么购买一款 300GB 的高配月付套餐时，真正应该用“月费 ÷ 35”来评估真实花销，而不是盯着账面上看似划算的“月费 ÷ 300”。</p>
+      <p><strong>二、整年共享池切勿拆分误读：</strong> 遇到标注“全年合计 70GB 或 1024GB”的弹性年包时，分母始终只能是该总包额度本身。它的强项在于容忍某个月集中下载大文件、其余月份几乎闲置。</p>
+      <p><strong>三、给突发更新留足余量：</strong> 操作系统更新、云盘照片备份与高清视频拖拽预加载都会瞬间吃掉不少流量，因此在粗算日常消耗后，通常建议额外上浮 15% 左右作为缓冲空间。确定大致区间后，可直接前往<a href="/plans/">套餐账单</a>筛选匹配档位。</p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const pEl = document.getElementById('calcPrice');
+      const cEl = document.getElementById('calcCycle');
+      const gEl = document.getElementById('calcGb');
+      const cOut = document.getElementById('calcOut');
+
+      const updateCost = () => {
+        const price = Math.max(0, Number(pEl.value) || 0);
+        const gb = Math.max(0, Number(gEl.value) || 0);
+        const mode = cEl.value;
+        if (price <= 0 || gb <= 0) {
+          cOut.textContent = '请填入大于 0 的金额和流量数字。';
+          return;
+        }
+        if (mode === 'annual_monthly_reset') {
+          const mEq = price / 12;
+          const totGb = gb * 12;
+          const perGb = price / totGb;
+          cOut.textContent = `折合月均约 ¥${mEq.toFixed(2)}/月（年付一次支付 ¥${price.toFixed(2)}）；按全年 ${totGb}GB 计，每 GB 约 ¥${perGb.toFixed(3)}。`;
+        } else if (mode === 'annual_pool') {
+          const mEq = price / 12;
+          const perGb = price / gb;
+          cOut.textContent = `折合月均约 ¥${mEq.toFixed(2)}/月（年付一次支付 ¥${price.toFixed(2)}）；全年共用总量 ${gb}GB（不按月折算），每 GB 约 ¥${perGb.toFixed(3)}。`;
+        } else {
+          const perGb = price / gb;
+          cOut.textContent = `${mode === 'monthly' ? '月付' : '买断'}总价 ¥${price.toFixed(2)}，额度 ${gb}GB，每 GB 约 ¥${perGb.toFixed(3)}。`;
+        }
+      };
+
+      const wEl = document.getElementById('useWeb');
+      const hEl = document.getElementById('useHd');
+      const kEl = document.getElementById('use4k');
+      const uOut = document.getElementById('useOut');
+
+      const updateUse = () => {
+        const web = Math.max(0, Number(wEl.value) || 0) * 0.12 * 30;
+        const hd = Math.max(0, Number(hEl.value) || 0) * 1.5 * 4.3;
+        const uhd = Math.max(0, Number(kEl.value) || 0) * 7.0 * 4.3;
+        const total = Math.ceil((web + hd + uhd) * 1.15);
+        uOut.textContent = `计入 15% 缓冲后，每月大约准备 ${total} GB 较为从容。`;
+      };
+
+      [pEl, cEl, gEl].forEach((e) => e.addEventListener('input', updateCost));
+      [pEl, cEl, gEl].forEach((e) => e.addEventListener('change', updateCost));
+      [wEl, hEl, kEl].forEach((e) => e.addEventListener('input', updateUse));
+      updateCost();
+      updateUse();
+    })();
+  </script>
+</BaseLayout>
